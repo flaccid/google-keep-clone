@@ -18,6 +18,7 @@ import (
 type NoteStore struct {
 	pool            *pgxpool.Pool
 	attachmentStore AttachmentStore
+	admission       NoteWriteAdmission
 }
 
 type noteRow struct {
@@ -278,11 +279,16 @@ func (s *NoteStore) Update(ctx context.Context, owner string, id uuid.UUID, titl
 		return nil, fmt.Errorf("begin transaction: %w", err)
 	}
 	defer tx.Rollback(ctx)
+	if s.admission != nil {
+		if err := s.admission(ctx, tx, id); err != nil {
+			return nil, err
+		}
+	}
 
 	now := time.Now().UTC()
 
 	email := EmailFromContext(ctx)
-	if !s.hasWriteAccess(ctx, owner, email, id) {
+	if !noteHasWriteAccess(ctx, tx, owner, email, id) {
 		return nil, fmt.Errorf("permission denied")
 	}
 
@@ -351,32 +357,53 @@ func (s *NoteStore) Update(ctx context.Context, owner string, id uuid.UUID, titl
 }
 
 func (s *NoteStore) SetPinned(ctx context.Context, owner string, id uuid.UUID, pinned bool) (*notes.Note, error) {
+	db, commit, rollback, err := s.beginAdmittedWrite(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	defer rollback()
 	email := EmailFromContext(ctx)
-	if !s.hasWriteAccess(ctx, owner, email, id) {
+	if !noteHasWriteAccess(ctx, db, owner, email, id) {
 		return nil, fmt.Errorf("permission denied")
 	}
-	_, err := s.pool.Exec(ctx, `UPDATE notes SET pinned = $1, updated_at = $2 WHERE id = $3`, pinned, time.Now().UTC(), id)
+	_, err = db.Exec(ctx, `UPDATE notes SET pinned = $1, updated_at = $2 WHERE id = $3`, pinned, time.Now().UTC(), id)
 	if err != nil {
 		return nil, fmt.Errorf("set pinned: %w", err)
+	}
+	if err := commit(); err != nil {
+		return nil, err
 	}
 	return s.GetByID(ctx, owner, id)
 }
 
 func (s *NoteStore) SetArchived(ctx context.Context, owner string, id uuid.UUID, archived bool) (*notes.Note, error) {
+	db, commit, rollback, err := s.beginAdmittedWrite(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	defer rollback()
 	email := EmailFromContext(ctx)
-	if !s.hasWriteAccess(ctx, owner, email, id) {
+	if !noteHasWriteAccess(ctx, db, owner, email, id) {
 		return nil, fmt.Errorf("permission denied")
 	}
-	_, err := s.pool.Exec(ctx, `UPDATE notes SET archived = $1, updated_at = $2 WHERE id = $3`, archived, time.Now().UTC(), id)
+	_, err = db.Exec(ctx, `UPDATE notes SET archived = $1, updated_at = $2 WHERE id = $3`, archived, time.Now().UTC(), id)
 	if err != nil {
 		return nil, fmt.Errorf("set archived: %w", err)
+	}
+	if err := commit(); err != nil {
+		return nil, err
 	}
 	return s.GetByID(ctx, owner, id)
 }
 
 func (s *NoteStore) SetTrashed(ctx context.Context, owner string, id uuid.UUID, trashed bool) (*notes.Note, error) {
+	db, commit, rollback, err := s.beginAdmittedWrite(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	defer rollback()
 	email := EmailFromContext(ctx)
-	if !s.hasWriteAccess(ctx, owner, email, id) {
+	if !noteHasWriteAccess(ctx, db, owner, email, id) {
 		return nil, fmt.Errorf("permission denied")
 	}
 	var trashTime *time.Time
@@ -384,17 +411,25 @@ func (s *NoteStore) SetTrashed(ctx context.Context, owner string, id uuid.UUID, 
 		t := time.Now().UTC()
 		trashTime = &t
 	}
-	_, err := s.pool.Exec(ctx, `UPDATE notes SET trashed = $1, trash_time = $2, updated_at = $3 WHERE id = $4`, trashed, trashTime, time.Now().UTC(), id)
+	_, err = db.Exec(ctx, `UPDATE notes SET trashed = $1, trash_time = $2, updated_at = $3 WHERE id = $4`, trashed, trashTime, time.Now().UTC(), id)
 	if err != nil {
 		return nil, fmt.Errorf("set trashed: %w", err)
+	}
+	if err := commit(); err != nil {
+		return nil, err
 	}
 	return s.GetByID(ctx, owner, id)
 }
 
 func (s *NoteStore) Delete(ctx context.Context, owner string, id uuid.UUID) error {
+	db, commit, rollback, err := s.beginAdmittedWrite(ctx, id)
+	if err != nil {
+		return err
+	}
+	defer rollback()
 	// Only the owner can permanently delete
 	var exists bool
-	err := s.pool.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM notes WHERE id = $1 AND owner = $2)`, id, owner).Scan(&exists)
+	err = db.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM notes WHERE id = $1 AND owner = $2)`, id, owner).Scan(&exists)
 	if err != nil || !exists {
 		return fmt.Errorf("permission denied")
 	}
@@ -403,11 +438,11 @@ func (s *NoteStore) Delete(ctx context.Context, owner string, id uuid.UUID) erro
 			return fmt.Errorf("delete note attachments: %w", err)
 		}
 	}
-	_, err = s.pool.Exec(ctx, `DELETE FROM notes WHERE id = $1 AND owner = $2`, id, owner)
+	_, err = db.Exec(ctx, `DELETE FROM notes WHERE id = $1 AND owner = $2`, id, owner)
 	if err != nil {
 		return fmt.Errorf("delete note: %w", err)
 	}
-	return nil
+	return commit()
 }
 
 func (s *NoteStore) queryNote(ctx context.Context, owner string, id uuid.UUID) (noteRow, error) {
@@ -520,9 +555,9 @@ func (s *NoteStore) listPermissions(ctx context.Context, noteID uuid.UUID, owner
 	ownerRole := notes.Role("OWNER")
 	ownerPermName := fmt.Sprintf("notes/%s/permissions/owner", noteID.String())
 	result = append(result, &notes.Permission{
-		Name:      &ownerPermName,
-		Email:     &ownerEmail,
-		Role:      &ownerRole,
+		Name:  &ownerPermName,
+		Email: &ownerEmail,
+		Role:  &ownerRole,
 	})
 
 	for rows.Next() {
@@ -775,13 +810,17 @@ func validateListItemText(item *notes.ListItem) error {
 // optionally email) is allowed to modify the given note: either the note owner
 // or a collaborator with WRITER role.
 func (s *NoteStore) hasWriteAccess(ctx context.Context, owner, email string, noteID uuid.UUID) bool {
+	return noteHasWriteAccess(ctx, s.pool, owner, email, noteID)
+}
+
+func noteHasWriteAccess(ctx context.Context, db noteWriteDB, owner, email string, noteID uuid.UUID) bool {
 	if email == "" {
 		var exists bool
-		err := s.pool.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM notes WHERE id = $1 AND owner = $2)`, noteID, owner).Scan(&exists)
+		err := db.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM notes WHERE id = $1 AND owner = $2)`, noteID, owner).Scan(&exists)
 		return err == nil && exists
 	}
 	var exists bool
-	err := s.pool.QueryRow(ctx, `
+	err := db.QueryRow(ctx, `
 		SELECT EXISTS(
 			SELECT 1 FROM notes WHERE id = $1 AND owner = $2
 			UNION
