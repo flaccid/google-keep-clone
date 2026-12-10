@@ -66,8 +66,9 @@ its plain `text`; clients that ignore it see unformatted text.
 - `textStyles`: bold, italic and underline ranges in UTF-16 code units
   (`start` inclusive, `end` exclusive), sorted and not overlapping; each sets at
   least one style.
-- Writing a text body without `formatting` keeps the existing formatting only
-  when the text is unchanged; otherwise the formatting is removed.
+- Writing a text body with `"formatting": {}` removes formatting. Writing it
+  without `formatting` keeps the existing formatting only when the text is
+  unchanged; otherwise the formatting is removed.
 
 ### Colour values
 

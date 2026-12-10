@@ -278,10 +278,10 @@ func (s *NoteStore) Update(ctx context.Context, owner string, id uuid.UUID, titl
 	return s.UpdateFormatted(ctx, owner, id, title, bodyType, bodyText, nil, color, pinned, archived, labels, listItems)
 }
 
-// UpdateFormatted is Update with rich text formatting of a text body. When a
-// text body is written without formatting, existing formatting is kept only if
-// the text is unchanged; a client that does not know formatting can still
-// edit the title without removing it.
+// UpdateFormatted is Update with rich text formatting of a text body. Empty
+// formatting removes it. When a text body is written without formatting
+// (nil), existing formatting is kept only if the text is unchanged, so a
+// client that does not know formatting can still edit the title.
 func (s *NoteStore) UpdateFormatted(ctx context.Context, owner string, id uuid.UUID, title *string, bodyType *string, bodyText *string, bodyFormatting *notes.TextFormatting, color *string, pinned *bool, archived *bool, labels []string, listItems []*notes.ListItem) (*notes.Note, error) {
 	var stored []byte
 	if bodyType != nil || bodyText != nil || listItems != nil {
@@ -325,9 +325,9 @@ func (s *NoteStore) UpdateFormatted(ctx context.Context, owner string, id uuid.U
 
 	if bodyType != nil && bodyText != nil {
 		_, err = tx.Exec(ctx, `UPDATE notes SET body_type = $1, body_text = $2, updated_at = $3,
-			body_formatting = CASE WHEN $1 <> 'text' THEN NULL WHEN $5::jsonb IS NOT NULL THEN $5::jsonb
+			body_formatting = CASE WHEN $1 <> 'text' THEN NULL WHEN $6 THEN $5::jsonb
 				WHEN body_type = 'text' AND body_text = $2 THEN body_formatting END
-			WHERE id = $4`, *bodyType, *bodyText, now, id, stored)
+			WHERE id = $4`, *bodyType, *bodyText, now, id, stored, bodyFormatting != nil)
 		if err != nil {
 			return nil, fmt.Errorf("update body: %w", err)
 		}

@@ -38,6 +38,12 @@ func TestNoteBodyFormatting(t *testing.T) {
 	if n, err = s.UpdateFormatted(ctx, testOwner, id, nil, &text, &changed, f, nil, nil, nil, nil, nil); err != nil || formatted(n) == nil {
 		t.Fatalf("set formatting: %+v %v", n, err)
 	}
+	if n, err = s.UpdateFormatted(ctx, testOwner, id, nil, &text, &changed, &notes.TextFormatting{}, nil, nil, nil, nil, nil); err != nil || formatted(n) != nil {
+		t.Fatalf("empty formatting must clear it on unchanged text: %+v %v", n, err)
+	}
+	if n, err = s.UpdateFormatted(ctx, testOwner, id, nil, &text, &changed, f, nil, nil, nil, nil, nil); err != nil || formatted(n) == nil {
+		t.Fatalf("set formatting again: %+v %v", n, err)
+	}
 	empty := ""
 	if n, err = s.Update(ctx, testOwner, id, nil, &list, &empty, nil, nil, nil, nil, []*notes.ListItem{}); err != nil || n.Body.List == nil {
 		t.Fatalf("to list: %+v %v", n, err)
