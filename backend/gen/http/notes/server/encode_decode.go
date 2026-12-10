@@ -424,6 +424,72 @@ func unmarshalTextContentRequestBodyRequestBodyToNotesTextContent(v *TextContent
 	res := &notes.TextContent{
 		Text: v.Text,
 	}
+	if v.Formatting != nil {
+		res.Formatting = unmarshalTextFormattingRequestBodyRequestBodyToNotesTextFormatting(v.Formatting)
+	}
+
+	return res
+}
+
+// unmarshalTextFormattingRequestBodyRequestBodyToNotesTextFormatting builds a
+// value of type *notes.TextFormatting from a value of type
+// *TextFormattingRequestBodyRequestBody.
+func unmarshalTextFormattingRequestBodyRequestBodyToNotesTextFormatting(v *TextFormattingRequestBodyRequestBody) *notes.TextFormatting {
+	if v == nil {
+		return nil
+	}
+	res := &notes.TextFormatting{}
+	if v.LineStyles != nil {
+		res.LineStyles = make([]*notes.LineStyle, len(v.LineStyles))
+		for i, val := range v.LineStyles {
+			if val == nil {
+				res.LineStyles[i] = nil
+				continue
+			}
+			res.LineStyles[i] = unmarshalLineStyleRequestBodyRequestBodyToNotesLineStyle(val)
+		}
+	}
+	if v.TextStyles != nil {
+		res.TextStyles = make([]*notes.TextStyle, len(v.TextStyles))
+		for i, val := range v.TextStyles {
+			if val == nil {
+				res.TextStyles[i] = nil
+				continue
+			}
+			res.TextStyles[i] = unmarshalTextStyleRequestBodyRequestBodyToNotesTextStyle(val)
+		}
+	}
+
+	return res
+}
+
+// unmarshalLineStyleRequestBodyRequestBodyToNotesLineStyle builds a value of
+// type *notes.LineStyle from a value of type *LineStyleRequestBodyRequestBody.
+func unmarshalLineStyleRequestBodyRequestBodyToNotesLineStyle(v *LineStyleRequestBodyRequestBody) *notes.LineStyle {
+	if v == nil {
+		return nil
+	}
+	res := &notes.LineStyle{
+		Line:  *v.Line,
+		Style: *v.Style,
+	}
+
+	return res
+}
+
+// unmarshalTextStyleRequestBodyRequestBodyToNotesTextStyle builds a value of
+// type *notes.TextStyle from a value of type *TextStyleRequestBodyRequestBody.
+func unmarshalTextStyleRequestBodyRequestBodyToNotesTextStyle(v *TextStyleRequestBodyRequestBody) *notes.TextStyle {
+	if v == nil {
+		return nil
+	}
+	res := &notes.TextStyle{
+		Start:     *v.Start,
+		End:       *v.End,
+		Bold:      v.Bold,
+		Italic:    v.Italic,
+		Underline: v.Underline,
+	}
 
 	return res
 }
@@ -587,6 +653,71 @@ func marshalNotesTextContentToTextContentResponseBody(v *notes.TextContent) *Tex
 	}
 	res := &TextContentResponseBody{
 		Text: v.Text,
+	}
+	if v.Formatting != nil {
+		res.Formatting = marshalNotesTextFormattingToTextFormattingResponseBody(v.Formatting)
+	}
+
+	return res
+}
+
+// marshalNotesTextFormattingToTextFormattingResponseBody builds a value of
+// type *TextFormattingResponseBody from a value of type *notes.TextFormatting.
+func marshalNotesTextFormattingToTextFormattingResponseBody(v *notes.TextFormatting) *TextFormattingResponseBody {
+	if v == nil {
+		return nil
+	}
+	res := &TextFormattingResponseBody{}
+	if v.LineStyles != nil {
+		res.LineStyles = make([]*LineStyleResponseBody, len(v.LineStyles))
+		for i, val := range v.LineStyles {
+			if val == nil {
+				res.LineStyles[i] = nil
+				continue
+			}
+			res.LineStyles[i] = marshalNotesLineStyleToLineStyleResponseBody(val)
+		}
+	}
+	if v.TextStyles != nil {
+		res.TextStyles = make([]*TextStyleResponseBody, len(v.TextStyles))
+		for i, val := range v.TextStyles {
+			if val == nil {
+				res.TextStyles[i] = nil
+				continue
+			}
+			res.TextStyles[i] = marshalNotesTextStyleToTextStyleResponseBody(val)
+		}
+	}
+
+	return res
+}
+
+// marshalNotesLineStyleToLineStyleResponseBody builds a value of type
+// *LineStyleResponseBody from a value of type *notes.LineStyle.
+func marshalNotesLineStyleToLineStyleResponseBody(v *notes.LineStyle) *LineStyleResponseBody {
+	if v == nil {
+		return nil
+	}
+	res := &LineStyleResponseBody{
+		Line:  v.Line,
+		Style: v.Style,
+	}
+
+	return res
+}
+
+// marshalNotesTextStyleToTextStyleResponseBody builds a value of type
+// *TextStyleResponseBody from a value of type *notes.TextStyle.
+func marshalNotesTextStyleToTextStyleResponseBody(v *notes.TextStyle) *TextStyleResponseBody {
+	if v == nil {
+		return nil
+	}
+	res := &TextStyleResponseBody{
+		Start:     v.Start,
+		End:       v.End,
+		Bold:      v.Bold,
+		Italic:    v.Italic,
+		Underline: v.Underline,
 	}
 
 	return res

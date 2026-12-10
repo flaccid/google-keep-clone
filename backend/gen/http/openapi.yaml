@@ -487,16 +487,15 @@ definitions:
                 type: array
                 items:
                     type: string
-                    example: Nobis ea dolores pariatur quia.
+                    example: Fugit aut non.
                 description: The MIME types in which the attachment is available.
                 example:
-                    - Aut soluta optio sequi facilis fugit aut.
-                    - Omnis consequatur sed ex temporibus.
+                    - Sed ex temporibus.
                     - Aut distinctio tempore ipsa.
             name:
                 type: string
                 description: The resource name of the attachment.
-                example: Omnis odit velit.
+                example: Voluptate aut soluta optio sequi.
         description: The created attachment.
         example:
             mimeType:
@@ -513,24 +512,20 @@ definitions:
                     $ref: '#/definitions/CreatePermissionRequest'
                 description: The permission requests to create.
                 example:
-                    - email: Ipsum consequuntur totam et sit iusto.
+                    - email: Ut velit consequatur officia.
                       role: ROLE_UNSPECIFIED
-                    - email: Ipsum consequuntur totam et sit iusto.
-                      role: ROLE_UNSPECIFIED
-                    - email: Ipsum consequuntur totam et sit iusto.
-                      role: ROLE_UNSPECIFIED
-                    - email: Ipsum consequuntur totam et sit iusto.
+                    - email: Ut velit consequatur officia.
                       role: ROLE_UNSPECIFIED
         description: Request to create one or more permissions on a note.
         example:
             requests:
-                - email: Ipsum consequuntur totam et sit iusto.
+                - email: Ut velit consequatur officia.
                   role: ROLE_UNSPECIFIED
-                - email: Ipsum consequuntur totam et sit iusto.
+                - email: Ut velit consequatur officia.
                   role: ROLE_UNSPECIFIED
-                - email: Ipsum consequuntur totam et sit iusto.
+                - email: Ut velit consequatur officia.
                   role: ROLE_UNSPECIFIED
-                - email: Ipsum consequuntur totam et sit iusto.
+                - email: Ut velit consequatur officia.
                   role: ROLE_UNSPECIFIED
     BatchDeletePermissionsRequest:
         title: BatchDeletePermissionsRequest
@@ -540,19 +535,18 @@ definitions:
                 type: array
                 items:
                     type: string
-                    example: Incidunt culpa dicta est delectus et.
+                    example: Voluptatibus id neque.
                 description: The resource names of the permissions to delete.
                 example:
-                    - Voluptatum eos voluptates voluptas ut odio.
-                    - Nulla autem.
-                    - Et odio voluptatibus id neque voluptatem pariatur.
-                    - Ipsum alias.
+                    - Id ipsum alias.
+                    - Magnam reprehenderit voluptatem voluptas.
+                    - Temporibus magni quia mollitia fuga optio cum.
+                    - Non rem ducimus.
         description: Request to delete one or more permissions on a note.
         example:
             names:
-                - Reprehenderit voluptatem voluptas quidem.
-                - Magni quia mollitia.
-                - Optio cum reprehenderit non rem ducimus aut.
+                - Non dolorem omnis qui voluptatem.
+                - Dolorem non.
     CreatePermissionRequest:
         title: CreatePermissionRequest
         type: object
@@ -560,11 +554,11 @@ definitions:
             email:
                 type: string
                 description: The email of the user to grant the permission to.
-                example: Eum aut.
+                example: Voluptates voluptas ut.
             role:
                 type: string
                 description: The role to grant.
-                example: READER
+                example: OWNER
                 enum:
                     - ROLE_UNSPECIFIED
                     - OWNER
@@ -572,8 +566,8 @@ definitions:
                     - READER
         description: A request to create a single permission.
         example:
-            email: Et alias omnis officia est aut corporis.
-            role: OWNER
+            email: Nulla autem.
+            role: READER
     Family:
         title: Family
         type: object
@@ -586,10 +580,10 @@ definitions:
             email:
                 type: string
                 description: The group email.
-                example: Beatae vel aut.
+                example: Omnis non corrupti eos.
         description: Describes a single group.
         example:
-            email: Cum necessitatibus.
+            email: Magni voluptatem cum in eaque sint.
     Label:
         title: Label
         type: object
@@ -630,6 +624,31 @@ definitions:
             displayName: Quo hic amet tenetur.
         required:
             - displayName
+    LineStyle:
+        title: LineStyle
+        type: object
+        properties:
+            line:
+                type: integer
+                description: Zero-based line index.
+                example: 2921613215504103797
+                format: int64
+                minimum: 0
+            style:
+                type: string
+                description: The line's heading level.
+                example: HEADING_3
+                enum:
+                    - HEADING_1
+                    - HEADING_2
+                    - HEADING_3
+        description: The paragraph style of one line.
+        example:
+            line: 831815033445873458
+            style: HEADING_2
+        required:
+            - line
+            - style
     ListContent:
         title: ListContent
         type: object
@@ -640,51 +659,257 @@ definitions:
                     $ref: '#/definitions/ListItem'
                 description: The items in the list.
                 example:
-                    - checked: true
+                    - checked: false
                       childListItems:
                         - {}
                         - {}
+                        - {}
                       text:
-                        text: Provident est minima beatae accusamus.
-                    - checked: true
+                        formatting:
+                            lineStyles:
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                            textStyles:
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                        text: Voluptatum et voluptatem.
+                    - checked: false
                       childListItems:
                         - {}
                         - {}
+                        - {}
                       text:
-                        text: Provident est minima beatae accusamus.
-                    - checked: true
+                        formatting:
+                            lineStyles:
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                            textStyles:
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                        text: Voluptatum et voluptatem.
+                    - checked: false
                       childListItems:
                         - {}
                         - {}
+                        - {}
                       text:
-                        text: Provident est minima beatae accusamus.
+                        formatting:
+                            lineStyles:
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                            textStyles:
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                        text: Voluptatum et voluptatem.
+                    - checked: false
+                      childListItems:
+                        - {}
+                        - {}
+                        - {}
+                      text:
+                        formatting:
+                            lineStyles:
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                            textStyles:
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                        text: Voluptatum et voluptatem.
         description: The list of items for a single list note.
         example:
             listItems:
-                - checked: true
+                - checked: false
                   childListItems:
                     - {}
                     - {}
+                    - {}
                   text:
-                    text: Provident est minima beatae accusamus.
-                - checked: true
+                    formatting:
+                        lineStyles:
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                        textStyles:
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                    text: Voluptatum et voluptatem.
+                - checked: false
                   childListItems:
                     - {}
                     - {}
+                    - {}
                   text:
-                    text: Provident est minima beatae accusamus.
-                - checked: true
+                    formatting:
+                        lineStyles:
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                        textStyles:
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                    text: Voluptatum et voluptatem.
+                - checked: false
                   childListItems:
                     - {}
                     - {}
+                    - {}
                   text:
-                    text: Provident est minima beatae accusamus.
-                - checked: true
+                    formatting:
+                        lineStyles:
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                        textStyles:
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                    text: Voluptatum et voluptatem.
+                - checked: false
                   childListItems:
                     - {}
                     - {}
+                    - {}
                   text:
-                    text: Provident est minima beatae accusamus.
+                    formatting:
+                        lineStyles:
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                        textStyles:
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                    text: Voluptatum et voluptatem.
     ListItem:
         title: ListItem
         type: object
@@ -699,56 +924,286 @@ definitions:
                     $ref: '#/definitions/ListItem'
                 description: Nested list items. Only one level of nesting is allowed.
                 example:
-                    - checked: true
+                    - checked: false
                       childListItems:
                         - {}
                         - {}
+                        - {}
                       text:
-                        text: Provident est minima beatae accusamus.
-                    - checked: true
+                        formatting:
+                            lineStyles:
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                            textStyles:
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                        text: Voluptatum et voluptatem.
+                    - checked: false
                       childListItems:
                         - {}
                         - {}
+                        - {}
                       text:
-                        text: Provident est minima beatae accusamus.
-                    - checked: true
+                        formatting:
+                            lineStyles:
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                            textStyles:
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                        text: Voluptatum et voluptatem.
+                    - checked: false
                       childListItems:
                         - {}
                         - {}
+                        - {}
                       text:
-                        text: Provident est minima beatae accusamus.
-                    - checked: true
+                        formatting:
+                            lineStyles:
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                            textStyles:
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                        text: Voluptatum et voluptatem.
+                    - checked: false
                       childListItems:
                         - {}
                         - {}
+                        - {}
                       text:
-                        text: Provident est minima beatae accusamus.
+                        formatting:
+                            lineStyles:
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                            textStyles:
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                        text: Voluptatum et voluptatem.
             text:
                 $ref: '#/definitions/TextContent'
         description: A single list item in a note's list.
         example:
-            checked: true
+            checked: false
             childListItems:
-                - checked: true
+                - checked: false
                   childListItems:
                     - {}
                     - {}
+                    - {}
                   text:
-                    text: Provident est minima beatae accusamus.
-                - checked: true
+                    formatting:
+                        lineStyles:
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                        textStyles:
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                    text: Voluptatum et voluptatem.
+                - checked: false
                   childListItems:
                     - {}
                     - {}
+                    - {}
                   text:
-                    text: Provident est minima beatae accusamus.
-                - checked: true
+                    formatting:
+                        lineStyles:
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                        textStyles:
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                    text: Voluptatum et voluptatem.
+                - checked: false
                   childListItems:
                     - {}
                     - {}
+                    - {}
                   text:
-                    text: Provident est minima beatae accusamus.
+                    formatting:
+                        lineStyles:
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                        textStyles:
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                    text: Voluptatum et voluptatem.
+                - checked: false
+                  childListItems:
+                    - {}
+                    - {}
+                    - {}
+                  text:
+                    formatting:
+                        lineStyles:
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                        textStyles:
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                    text: Voluptatum et voluptatem.
             text:
-                text: Provident est minima beatae accusamus.
+                formatting:
+                    lineStyles:
+                        - line: 5993544713644754710
+                          style: HEADING_3
+                        - line: 5993544713644754710
+                          style: HEADING_3
+                        - line: 5993544713644754710
+                          style: HEADING_3
+                    textStyles:
+                        - bold: false
+                          end: 3078972046942485963
+                          italic: true
+                          start: 1801384014646459667
+                          underline: false
+                        - bold: false
+                          end: 3078972046942485963
+                          italic: true
+                          start: 1801384014646459667
+                          underline: false
+                        - bold: false
+                          end: 3078972046942485963
+                          italic: true
+                          start: 1801384014646459667
+                          underline: false
+                text: Voluptatum et voluptatem.
     ListNotesResponse:
         title: ListNotesResponse
         type: object
@@ -756,721 +1211,911 @@ definitions:
             nextPageToken:
                 type: string
                 description: Next page's pageToken field.
-                example: Perferendis illo.
+                example: Corporis sunt autem dolor enim quia.
             notes:
                 type: array
                 items:
                     $ref: '#/definitions/Note'
                 description: A page of notes.
                 example:
-                    - archived: true
+                    - archived: false
                       attachments:
                         - mimeType:
-                            - Quisquam dolores nemo.
-                            - Et voluptatem ratione.
-                            - Commodi et tempora corporis ut.
-                            - Cum eius nam corrupti distinctio eum.
-                          name: Atque at velit possimus exercitationem tenetur quis.
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
                         - mimeType:
-                            - Quisquam dolores nemo.
-                            - Et voluptatem ratione.
-                            - Commodi et tempora corporis ut.
-                            - Cum eius nam corrupti distinctio eum.
-                          name: Atque at velit possimus exercitationem tenetur quis.
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
                         - mimeType:
-                            - Quisquam dolores nemo.
-                            - Et voluptatem ratione.
-                            - Commodi et tempora corporis ut.
-                            - Cum eius nam corrupti distinctio eum.
-                          name: Atque at velit possimus exercitationem tenetur quis.
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
+                        - mimeType:
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
                       body:
                         list:
                             listItems:
-                                - checked: true
+                                - checked: false
                                   childListItems:
                                     - {}
                                     - {}
+                                    - {}
                                   text:
-                                    text: Provident est minima beatae accusamus.
-                                - checked: true
+                                    formatting:
+                                        lineStyles:
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                        textStyles:
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                    text: Voluptatum et voluptatem.
+                                - checked: false
                                   childListItems:
                                     - {}
                                     - {}
-                                  text:
-                                    text: Provident est minima beatae accusamus.
-                                - checked: true
-                                  childListItems:
-                                    - {}
                                     - {}
                                   text:
-                                    text: Provident est minima beatae accusamus.
-                                - checked: true
-                                  childListItems:
-                                    - {}
-                                    - {}
-                                  text:
-                                    text: Provident est minima beatae accusamus.
+                                    formatting:
+                                        lineStyles:
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                        textStyles:
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                    text: Voluptatum et voluptatem.
                         text:
-                            text: Provident est minima beatae accusamus.
-                      color: THEME_CANDY
-                      createTime: Dicta sit mollitia laboriosam quia cumque.
+                            formatting:
+                                lineStyles:
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                textStyles:
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                            text: Voluptatum et voluptatem.
+                      color: PINK
+                      createTime: Dicta perspiciatis enim.
                       labels:
-                        - Velit ea eligendi optio sit qui.
-                        - Quia ullam.
-                      name: Tempore nulla nobis dolorem.
+                        - Occaecati fugiat harum enim exercitationem temporibus mollitia.
+                        - Qui placeat quisquam adipisci.
+                        - Rerum ullam.
+                      name: Ut laboriosam.
                       permissions:
-                        - deleted: true
-                          email: Expedita commodi autem.
+                        - deleted: false
+                          email: Expedita omnis quos possimus.
                           family: {}
                           group:
-                            email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                          name: Dolor dolores.
+                            email: Sunt ut tempore.
+                          name: Quasi velit.
                           role: WRITER
                           user:
-                            email: Et fugiat deserunt.
-                        - deleted: true
-                          email: Expedita commodi autem.
+                            email: Minus odio.
+                        - deleted: false
+                          email: Expedita omnis quos possimus.
                           family: {}
                           group:
-                            email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                          name: Dolor dolores.
+                            email: Sunt ut tempore.
+                          name: Quasi velit.
                           role: WRITER
                           user:
-                            email: Et fugiat deserunt.
-                        - deleted: true
-                          email: Expedita commodi autem.
+                            email: Minus odio.
+                        - deleted: false
+                          email: Expedita omnis quos possimus.
                           family: {}
                           group:
-                            email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                          name: Dolor dolores.
+                            email: Sunt ut tempore.
+                          name: Quasi velit.
                           role: WRITER
                           user:
-                            email: Et fugiat deserunt.
-                      pinned: false
-                      title: Earum vel voluptate.
-                      trashTime: Veniam dicta.
+                            email: Minus odio.
+                      pinned: true
+                      title: Ea eligendi optio sit qui.
+                      trashTime: Ipsam non.
                       trashed: false
-                      updateTime: Excepturi iure ut.
-                    - archived: true
+                      updateTime: Vel voluptate labore cumque nisi.
+                    - archived: false
                       attachments:
                         - mimeType:
-                            - Quisquam dolores nemo.
-                            - Et voluptatem ratione.
-                            - Commodi et tempora corporis ut.
-                            - Cum eius nam corrupti distinctio eum.
-                          name: Atque at velit possimus exercitationem tenetur quis.
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
                         - mimeType:
-                            - Quisquam dolores nemo.
-                            - Et voluptatem ratione.
-                            - Commodi et tempora corporis ut.
-                            - Cum eius nam corrupti distinctio eum.
-                          name: Atque at velit possimus exercitationem tenetur quis.
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
                         - mimeType:
-                            - Quisquam dolores nemo.
-                            - Et voluptatem ratione.
-                            - Commodi et tempora corporis ut.
-                            - Cum eius nam corrupti distinctio eum.
-                          name: Atque at velit possimus exercitationem tenetur quis.
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
+                        - mimeType:
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
                       body:
                         list:
                             listItems:
-                                - checked: true
+                                - checked: false
                                   childListItems:
                                     - {}
                                     - {}
+                                    - {}
                                   text:
-                                    text: Provident est minima beatae accusamus.
-                                - checked: true
+                                    formatting:
+                                        lineStyles:
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                        textStyles:
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                    text: Voluptatum et voluptatem.
+                                - checked: false
                                   childListItems:
                                     - {}
                                     - {}
-                                  text:
-                                    text: Provident est minima beatae accusamus.
-                                - checked: true
-                                  childListItems:
-                                    - {}
                                     - {}
                                   text:
-                                    text: Provident est minima beatae accusamus.
-                                - checked: true
-                                  childListItems:
-                                    - {}
-                                    - {}
-                                  text:
-                                    text: Provident est minima beatae accusamus.
+                                    formatting:
+                                        lineStyles:
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                        textStyles:
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                    text: Voluptatum et voluptatem.
                         text:
-                            text: Provident est minima beatae accusamus.
-                      color: THEME_CANDY
-                      createTime: Dicta sit mollitia laboriosam quia cumque.
+                            formatting:
+                                lineStyles:
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                textStyles:
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                            text: Voluptatum et voluptatem.
+                      color: PINK
+                      createTime: Dicta perspiciatis enim.
                       labels:
-                        - Velit ea eligendi optio sit qui.
-                        - Quia ullam.
-                      name: Tempore nulla nobis dolorem.
+                        - Occaecati fugiat harum enim exercitationem temporibus mollitia.
+                        - Qui placeat quisquam adipisci.
+                        - Rerum ullam.
+                      name: Ut laboriosam.
                       permissions:
-                        - deleted: true
-                          email: Expedita commodi autem.
+                        - deleted: false
+                          email: Expedita omnis quos possimus.
                           family: {}
                           group:
-                            email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                          name: Dolor dolores.
+                            email: Sunt ut tempore.
+                          name: Quasi velit.
                           role: WRITER
                           user:
-                            email: Et fugiat deserunt.
-                        - deleted: true
-                          email: Expedita commodi autem.
+                            email: Minus odio.
+                        - deleted: false
+                          email: Expedita omnis quos possimus.
                           family: {}
                           group:
-                            email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                          name: Dolor dolores.
+                            email: Sunt ut tempore.
+                          name: Quasi velit.
                           role: WRITER
                           user:
-                            email: Et fugiat deserunt.
-                        - deleted: true
-                          email: Expedita commodi autem.
+                            email: Minus odio.
+                        - deleted: false
+                          email: Expedita omnis quos possimus.
                           family: {}
                           group:
-                            email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                          name: Dolor dolores.
+                            email: Sunt ut tempore.
+                          name: Quasi velit.
                           role: WRITER
                           user:
-                            email: Et fugiat deserunt.
-                      pinned: false
-                      title: Earum vel voluptate.
-                      trashTime: Veniam dicta.
+                            email: Minus odio.
+                      pinned: true
+                      title: Ea eligendi optio sit qui.
+                      trashTime: Ipsam non.
                       trashed: false
-                      updateTime: Excepturi iure ut.
-                    - archived: true
+                      updateTime: Vel voluptate labore cumque nisi.
+                    - archived: false
                       attachments:
                         - mimeType:
-                            - Quisquam dolores nemo.
-                            - Et voluptatem ratione.
-                            - Commodi et tempora corporis ut.
-                            - Cum eius nam corrupti distinctio eum.
-                          name: Atque at velit possimus exercitationem tenetur quis.
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
                         - mimeType:
-                            - Quisquam dolores nemo.
-                            - Et voluptatem ratione.
-                            - Commodi et tempora corporis ut.
-                            - Cum eius nam corrupti distinctio eum.
-                          name: Atque at velit possimus exercitationem tenetur quis.
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
                         - mimeType:
-                            - Quisquam dolores nemo.
-                            - Et voluptatem ratione.
-                            - Commodi et tempora corporis ut.
-                            - Cum eius nam corrupti distinctio eum.
-                          name: Atque at velit possimus exercitationem tenetur quis.
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
+                        - mimeType:
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
                       body:
                         list:
                             listItems:
-                                - checked: true
+                                - checked: false
                                   childListItems:
                                     - {}
                                     - {}
+                                    - {}
                                   text:
-                                    text: Provident est minima beatae accusamus.
-                                - checked: true
+                                    formatting:
+                                        lineStyles:
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                        textStyles:
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                    text: Voluptatum et voluptatem.
+                                - checked: false
                                   childListItems:
                                     - {}
                                     - {}
-                                  text:
-                                    text: Provident est minima beatae accusamus.
-                                - checked: true
-                                  childListItems:
-                                    - {}
                                     - {}
                                   text:
-                                    text: Provident est minima beatae accusamus.
-                                - checked: true
-                                  childListItems:
-                                    - {}
-                                    - {}
-                                  text:
-                                    text: Provident est minima beatae accusamus.
+                                    formatting:
+                                        lineStyles:
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                        textStyles:
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                    text: Voluptatum et voluptatem.
                         text:
-                            text: Provident est minima beatae accusamus.
-                      color: THEME_CANDY
-                      createTime: Dicta sit mollitia laboriosam quia cumque.
+                            formatting:
+                                lineStyles:
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                textStyles:
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                            text: Voluptatum et voluptatem.
+                      color: PINK
+                      createTime: Dicta perspiciatis enim.
                       labels:
-                        - Velit ea eligendi optio sit qui.
-                        - Quia ullam.
-                      name: Tempore nulla nobis dolorem.
+                        - Occaecati fugiat harum enim exercitationem temporibus mollitia.
+                        - Qui placeat quisquam adipisci.
+                        - Rerum ullam.
+                      name: Ut laboriosam.
                       permissions:
-                        - deleted: true
-                          email: Expedita commodi autem.
+                        - deleted: false
+                          email: Expedita omnis quos possimus.
                           family: {}
                           group:
-                            email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                          name: Dolor dolores.
+                            email: Sunt ut tempore.
+                          name: Quasi velit.
                           role: WRITER
                           user:
-                            email: Et fugiat deserunt.
-                        - deleted: true
-                          email: Expedita commodi autem.
+                            email: Minus odio.
+                        - deleted: false
+                          email: Expedita omnis quos possimus.
                           family: {}
                           group:
-                            email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                          name: Dolor dolores.
+                            email: Sunt ut tempore.
+                          name: Quasi velit.
                           role: WRITER
                           user:
-                            email: Et fugiat deserunt.
-                        - deleted: true
-                          email: Expedita commodi autem.
+                            email: Minus odio.
+                        - deleted: false
+                          email: Expedita omnis quos possimus.
                           family: {}
                           group:
-                            email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                          name: Dolor dolores.
+                            email: Sunt ut tempore.
+                          name: Quasi velit.
                           role: WRITER
                           user:
-                            email: Et fugiat deserunt.
-                      pinned: false
-                      title: Earum vel voluptate.
-                      trashTime: Veniam dicta.
+                            email: Minus odio.
+                      pinned: true
+                      title: Ea eligendi optio sit qui.
+                      trashTime: Ipsam non.
                       trashed: false
-                      updateTime: Excepturi iure ut.
-                    - archived: true
+                      updateTime: Vel voluptate labore cumque nisi.
+                    - archived: false
                       attachments:
                         - mimeType:
-                            - Quisquam dolores nemo.
-                            - Et voluptatem ratione.
-                            - Commodi et tempora corporis ut.
-                            - Cum eius nam corrupti distinctio eum.
-                          name: Atque at velit possimus exercitationem tenetur quis.
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
                         - mimeType:
-                            - Quisquam dolores nemo.
-                            - Et voluptatem ratione.
-                            - Commodi et tempora corporis ut.
-                            - Cum eius nam corrupti distinctio eum.
-                          name: Atque at velit possimus exercitationem tenetur quis.
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
                         - mimeType:
-                            - Quisquam dolores nemo.
-                            - Et voluptatem ratione.
-                            - Commodi et tempora corporis ut.
-                            - Cum eius nam corrupti distinctio eum.
-                          name: Atque at velit possimus exercitationem tenetur quis.
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
+                        - mimeType:
+                            - Praesentium ea et fugiat.
+                            - Error tempore.
+                          name: Eum eaque dolor dolores et recusandae expedita.
                       body:
                         list:
                             listItems:
-                                - checked: true
+                                - checked: false
                                   childListItems:
                                     - {}
                                     - {}
+                                    - {}
                                   text:
-                                    text: Provident est minima beatae accusamus.
-                                - checked: true
+                                    formatting:
+                                        lineStyles:
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                        textStyles:
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                    text: Voluptatum et voluptatem.
+                                - checked: false
                                   childListItems:
                                     - {}
                                     - {}
-                                  text:
-                                    text: Provident est minima beatae accusamus.
-                                - checked: true
-                                  childListItems:
-                                    - {}
                                     - {}
                                   text:
-                                    text: Provident est minima beatae accusamus.
-                                - checked: true
-                                  childListItems:
-                                    - {}
-                                    - {}
-                                  text:
-                                    text: Provident est minima beatae accusamus.
+                                    formatting:
+                                        lineStyles:
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                            - line: 5993544713644754710
+                                              style: HEADING_3
+                                        textStyles:
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                            - bold: false
+                                              end: 3078972046942485963
+                                              italic: true
+                                              start: 1801384014646459667
+                                              underline: false
+                                    text: Voluptatum et voluptatem.
                         text:
-                            text: Provident est minima beatae accusamus.
-                      color: THEME_CANDY
-                      createTime: Dicta sit mollitia laboriosam quia cumque.
+                            formatting:
+                                lineStyles:
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                textStyles:
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                            text: Voluptatum et voluptatem.
+                      color: PINK
+                      createTime: Dicta perspiciatis enim.
                       labels:
-                        - Velit ea eligendi optio sit qui.
-                        - Quia ullam.
-                      name: Tempore nulla nobis dolorem.
+                        - Occaecati fugiat harum enim exercitationem temporibus mollitia.
+                        - Qui placeat quisquam adipisci.
+                        - Rerum ullam.
+                      name: Ut laboriosam.
                       permissions:
-                        - deleted: true
-                          email: Expedita commodi autem.
+                        - deleted: false
+                          email: Expedita omnis quos possimus.
                           family: {}
                           group:
-                            email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                          name: Dolor dolores.
+                            email: Sunt ut tempore.
+                          name: Quasi velit.
                           role: WRITER
                           user:
-                            email: Et fugiat deserunt.
-                        - deleted: true
-                          email: Expedita commodi autem.
+                            email: Minus odio.
+                        - deleted: false
+                          email: Expedita omnis quos possimus.
                           family: {}
                           group:
-                            email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                          name: Dolor dolores.
+                            email: Sunt ut tempore.
+                          name: Quasi velit.
                           role: WRITER
                           user:
-                            email: Et fugiat deserunt.
-                        - deleted: true
-                          email: Expedita commodi autem.
+                            email: Minus odio.
+                        - deleted: false
+                          email: Expedita omnis quos possimus.
                           family: {}
                           group:
-                            email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                          name: Dolor dolores.
+                            email: Sunt ut tempore.
+                          name: Quasi velit.
                           role: WRITER
                           user:
-                            email: Et fugiat deserunt.
-                      pinned: false
-                      title: Earum vel voluptate.
-                      trashTime: Veniam dicta.
+                            email: Minus odio.
+                      pinned: true
+                      title: Ea eligendi optio sit qui.
+                      trashTime: Ipsam non.
                       trashed: false
-                      updateTime: Excepturi iure ut.
+                      updateTime: Vel voluptate labore cumque nisi.
         description: A page of notes.
         example:
-            nextPageToken: Itaque vitae.
+            nextPageToken: Aliquid voluptates accusamus iusto in itaque aut.
             notes:
-                - archived: true
+                - archived: false
                   attachments:
                     - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
+                        - Praesentium ea et fugiat.
+                        - Error tempore.
+                      name: Eum eaque dolor dolores et recusandae expedita.
                     - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
+                        - Praesentium ea et fugiat.
+                        - Error tempore.
+                      name: Eum eaque dolor dolores et recusandae expedita.
                     - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
+                        - Praesentium ea et fugiat.
+                        - Error tempore.
+                      name: Eum eaque dolor dolores et recusandae expedita.
+                    - mimeType:
+                        - Praesentium ea et fugiat.
+                        - Error tempore.
+                      name: Eum eaque dolor dolores et recusandae expedita.
                   body:
                     list:
                         listItems:
-                            - checked: true
+                            - checked: false
                               childListItems:
                                 - {}
                                 - {}
+                                - {}
                               text:
-                                text: Provident est minima beatae accusamus.
-                            - checked: true
+                                formatting:
+                                    lineStyles:
+                                        - line: 5993544713644754710
+                                          style: HEADING_3
+                                        - line: 5993544713644754710
+                                          style: HEADING_3
+                                        - line: 5993544713644754710
+                                          style: HEADING_3
+                                    textStyles:
+                                        - bold: false
+                                          end: 3078972046942485963
+                                          italic: true
+                                          start: 1801384014646459667
+                                          underline: false
+                                        - bold: false
+                                          end: 3078972046942485963
+                                          italic: true
+                                          start: 1801384014646459667
+                                          underline: false
+                                        - bold: false
+                                          end: 3078972046942485963
+                                          italic: true
+                                          start: 1801384014646459667
+                                          underline: false
+                                text: Voluptatum et voluptatem.
+                            - checked: false
                               childListItems:
                                 - {}
                                 - {}
-                              text:
-                                text: Provident est minima beatae accusamus.
-                            - checked: true
-                              childListItems:
-                                - {}
                                 - {}
                               text:
-                                text: Provident est minima beatae accusamus.
-                            - checked: true
-                              childListItems:
-                                - {}
-                                - {}
-                              text:
-                                text: Provident est minima beatae accusamus.
+                                formatting:
+                                    lineStyles:
+                                        - line: 5993544713644754710
+                                          style: HEADING_3
+                                        - line: 5993544713644754710
+                                          style: HEADING_3
+                                        - line: 5993544713644754710
+                                          style: HEADING_3
+                                    textStyles:
+                                        - bold: false
+                                          end: 3078972046942485963
+                                          italic: true
+                                          start: 1801384014646459667
+                                          underline: false
+                                        - bold: false
+                                          end: 3078972046942485963
+                                          italic: true
+                                          start: 1801384014646459667
+                                          underline: false
+                                        - bold: false
+                                          end: 3078972046942485963
+                                          italic: true
+                                          start: 1801384014646459667
+                                          underline: false
+                                text: Voluptatum et voluptatem.
                     text:
-                        text: Provident est minima beatae accusamus.
-                  color: THEME_CANDY
-                  createTime: Dicta sit mollitia laboriosam quia cumque.
+                        formatting:
+                            lineStyles:
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                            textStyles:
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                        text: Voluptatum et voluptatem.
+                  color: PINK
+                  createTime: Dicta perspiciatis enim.
                   labels:
-                    - Velit ea eligendi optio sit qui.
-                    - Quia ullam.
-                  name: Tempore nulla nobis dolorem.
+                    - Occaecati fugiat harum enim exercitationem temporibus mollitia.
+                    - Qui placeat quisquam adipisci.
+                    - Rerum ullam.
+                  name: Ut laboriosam.
                   permissions:
-                    - deleted: true
-                      email: Expedita commodi autem.
+                    - deleted: false
+                      email: Expedita omnis quos possimus.
                       family: {}
                       group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
+                        email: Sunt ut tempore.
+                      name: Quasi velit.
                       role: WRITER
                       user:
-                        email: Et fugiat deserunt.
-                    - deleted: true
-                      email: Expedita commodi autem.
+                        email: Minus odio.
+                    - deleted: false
+                      email: Expedita omnis quos possimus.
                       family: {}
                       group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
+                        email: Sunt ut tempore.
+                      name: Quasi velit.
                       role: WRITER
                       user:
-                        email: Et fugiat deserunt.
-                    - deleted: true
-                      email: Expedita commodi autem.
+                        email: Minus odio.
+                    - deleted: false
+                      email: Expedita omnis quos possimus.
                       family: {}
                       group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
+                        email: Sunt ut tempore.
+                      name: Quasi velit.
                       role: WRITER
                       user:
-                        email: Et fugiat deserunt.
-                  pinned: false
-                  title: Earum vel voluptate.
-                  trashTime: Veniam dicta.
+                        email: Minus odio.
+                  pinned: true
+                  title: Ea eligendi optio sit qui.
+                  trashTime: Ipsam non.
                   trashed: false
-                  updateTime: Excepturi iure ut.
-                - archived: true
+                  updateTime: Vel voluptate labore cumque nisi.
+                - archived: false
                   attachments:
                     - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
+                        - Praesentium ea et fugiat.
+                        - Error tempore.
+                      name: Eum eaque dolor dolores et recusandae expedita.
                     - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
+                        - Praesentium ea et fugiat.
+                        - Error tempore.
+                      name: Eum eaque dolor dolores et recusandae expedita.
                     - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
+                        - Praesentium ea et fugiat.
+                        - Error tempore.
+                      name: Eum eaque dolor dolores et recusandae expedita.
+                    - mimeType:
+                        - Praesentium ea et fugiat.
+                        - Error tempore.
+                      name: Eum eaque dolor dolores et recusandae expedita.
                   body:
                     list:
                         listItems:
-                            - checked: true
+                            - checked: false
                               childListItems:
                                 - {}
                                 - {}
+                                - {}
                               text:
-                                text: Provident est minima beatae accusamus.
-                            - checked: true
+                                formatting:
+                                    lineStyles:
+                                        - line: 5993544713644754710
+                                          style: HEADING_3
+                                        - line: 5993544713644754710
+                                          style: HEADING_3
+                                        - line: 5993544713644754710
+                                          style: HEADING_3
+                                    textStyles:
+                                        - bold: false
+                                          end: 3078972046942485963
+                                          italic: true
+                                          start: 1801384014646459667
+                                          underline: false
+                                        - bold: false
+                                          end: 3078972046942485963
+                                          italic: true
+                                          start: 1801384014646459667
+                                          underline: false
+                                        - bold: false
+                                          end: 3078972046942485963
+                                          italic: true
+                                          start: 1801384014646459667
+                                          underline: false
+                                text: Voluptatum et voluptatem.
+                            - checked: false
                               childListItems:
                                 - {}
                                 - {}
-                              text:
-                                text: Provident est minima beatae accusamus.
-                            - checked: true
-                              childListItems:
-                                - {}
                                 - {}
                               text:
-                                text: Provident est minima beatae accusamus.
-                            - checked: true
-                              childListItems:
-                                - {}
-                                - {}
-                              text:
-                                text: Provident est minima beatae accusamus.
+                                formatting:
+                                    lineStyles:
+                                        - line: 5993544713644754710
+                                          style: HEADING_3
+                                        - line: 5993544713644754710
+                                          style: HEADING_3
+                                        - line: 5993544713644754710
+                                          style: HEADING_3
+                                    textStyles:
+                                        - bold: false
+                                          end: 3078972046942485963
+                                          italic: true
+                                          start: 1801384014646459667
+                                          underline: false
+                                        - bold: false
+                                          end: 3078972046942485963
+                                          italic: true
+                                          start: 1801384014646459667
+                                          underline: false
+                                        - bold: false
+                                          end: 3078972046942485963
+                                          italic: true
+                                          start: 1801384014646459667
+                                          underline: false
+                                text: Voluptatum et voluptatem.
                     text:
-                        text: Provident est minima beatae accusamus.
-                  color: THEME_CANDY
-                  createTime: Dicta sit mollitia laboriosam quia cumque.
+                        formatting:
+                            lineStyles:
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                            textStyles:
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                        text: Voluptatum et voluptatem.
+                  color: PINK
+                  createTime: Dicta perspiciatis enim.
                   labels:
-                    - Velit ea eligendi optio sit qui.
-                    - Quia ullam.
-                  name: Tempore nulla nobis dolorem.
+                    - Occaecati fugiat harum enim exercitationem temporibus mollitia.
+                    - Qui placeat quisquam adipisci.
+                    - Rerum ullam.
+                  name: Ut laboriosam.
                   permissions:
-                    - deleted: true
-                      email: Expedita commodi autem.
+                    - deleted: false
+                      email: Expedita omnis quos possimus.
                       family: {}
                       group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
+                        email: Sunt ut tempore.
+                      name: Quasi velit.
                       role: WRITER
                       user:
-                        email: Et fugiat deserunt.
-                    - deleted: true
-                      email: Expedita commodi autem.
+                        email: Minus odio.
+                    - deleted: false
+                      email: Expedita omnis quos possimus.
                       family: {}
                       group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
+                        email: Sunt ut tempore.
+                      name: Quasi velit.
                       role: WRITER
                       user:
-                        email: Et fugiat deserunt.
-                    - deleted: true
-                      email: Expedita commodi autem.
+                        email: Minus odio.
+                    - deleted: false
+                      email: Expedita omnis quos possimus.
                       family: {}
                       group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
+                        email: Sunt ut tempore.
+                      name: Quasi velit.
                       role: WRITER
                       user:
-                        email: Et fugiat deserunt.
-                  pinned: false
-                  title: Earum vel voluptate.
-                  trashTime: Veniam dicta.
+                        email: Minus odio.
+                  pinned: true
+                  title: Ea eligendi optio sit qui.
+                  trashTime: Ipsam non.
                   trashed: false
-                  updateTime: Excepturi iure ut.
-                - archived: true
-                  attachments:
-                    - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
-                    - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
-                    - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
-                  body:
-                    list:
-                        listItems:
-                            - checked: true
-                              childListItems:
-                                - {}
-                                - {}
-                              text:
-                                text: Provident est minima beatae accusamus.
-                            - checked: true
-                              childListItems:
-                                - {}
-                                - {}
-                              text:
-                                text: Provident est minima beatae accusamus.
-                            - checked: true
-                              childListItems:
-                                - {}
-                                - {}
-                              text:
-                                text: Provident est minima beatae accusamus.
-                            - checked: true
-                              childListItems:
-                                - {}
-                                - {}
-                              text:
-                                text: Provident est minima beatae accusamus.
-                    text:
-                        text: Provident est minima beatae accusamus.
-                  color: THEME_CANDY
-                  createTime: Dicta sit mollitia laboriosam quia cumque.
-                  labels:
-                    - Velit ea eligendi optio sit qui.
-                    - Quia ullam.
-                  name: Tempore nulla nobis dolorem.
-                  permissions:
-                    - deleted: true
-                      email: Expedita commodi autem.
-                      family: {}
-                      group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
-                      role: WRITER
-                      user:
-                        email: Et fugiat deserunt.
-                    - deleted: true
-                      email: Expedita commodi autem.
-                      family: {}
-                      group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
-                      role: WRITER
-                      user:
-                        email: Et fugiat deserunt.
-                    - deleted: true
-                      email: Expedita commodi autem.
-                      family: {}
-                      group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
-                      role: WRITER
-                      user:
-                        email: Et fugiat deserunt.
-                  pinned: false
-                  title: Earum vel voluptate.
-                  trashTime: Veniam dicta.
-                  trashed: false
-                  updateTime: Excepturi iure ut.
-                - archived: true
-                  attachments:
-                    - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
-                    - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
-                    - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
-                  body:
-                    list:
-                        listItems:
-                            - checked: true
-                              childListItems:
-                                - {}
-                                - {}
-                              text:
-                                text: Provident est minima beatae accusamus.
-                            - checked: true
-                              childListItems:
-                                - {}
-                                - {}
-                              text:
-                                text: Provident est minima beatae accusamus.
-                            - checked: true
-                              childListItems:
-                                - {}
-                                - {}
-                              text:
-                                text: Provident est minima beatae accusamus.
-                            - checked: true
-                              childListItems:
-                                - {}
-                                - {}
-                              text:
-                                text: Provident est minima beatae accusamus.
-                    text:
-                        text: Provident est minima beatae accusamus.
-                  color: THEME_CANDY
-                  createTime: Dicta sit mollitia laboriosam quia cumque.
-                  labels:
-                    - Velit ea eligendi optio sit qui.
-                    - Quia ullam.
-                  name: Tempore nulla nobis dolorem.
-                  permissions:
-                    - deleted: true
-                      email: Expedita commodi autem.
-                      family: {}
-                      group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
-                      role: WRITER
-                      user:
-                        email: Et fugiat deserunt.
-                    - deleted: true
-                      email: Expedita commodi autem.
-                      family: {}
-                      group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
-                      role: WRITER
-                      user:
-                        email: Et fugiat deserunt.
-                    - deleted: true
-                      email: Expedita commodi autem.
-                      family: {}
-                      group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
-                      role: WRITER
-                      user:
-                        email: Et fugiat deserunt.
-                  pinned: false
-                  title: Earum vel voluptate.
-                  trashTime: Veniam dicta.
-                  trashed: false
-                  updateTime: Excepturi iure ut.
+                  updateTime: Vel voluptate labore cumque nisi.
     Note:
         title: Note
         type: object
@@ -1486,29 +2131,23 @@ definitions:
                 description: Output only. The attachments attached to this note.
                 example:
                     - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
+                        - Praesentium ea et fugiat.
+                        - Error tempore.
+                      name: Eum eaque dolor dolores et recusandae expedita.
                     - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
+                        - Praesentium ea et fugiat.
+                        - Error tempore.
+                      name: Eum eaque dolor dolores et recusandae expedita.
                     - mimeType:
-                        - Quisquam dolores nemo.
-                        - Et voluptatem ratione.
-                        - Commodi et tempora corporis ut.
-                        - Cum eius nam corrupti distinctio eum.
-                      name: Atque at velit possimus exercitationem tenetur quis.
+                        - Praesentium ea et fugiat.
+                        - Error tempore.
+                      name: Eum eaque dolor dolores et recusandae expedita.
             body:
                 $ref: '#/definitions/Section'
             color:
                 type: string
                 description: The color of the note.
-                example: THEME_CANDY
+                example: THEME_OCEAN
                 enum:
                     - DEFAULT
                     - RED
@@ -1538,11 +2177,12 @@ definitions:
                 type: array
                 items:
                     type: string
-                    example: Magni voluptatem cum in eaque sint.
+                    example: Tempora aut iusto.
                 description: The labels assigned to this note.
                 example:
-                    - Quidem porro consequuntur perspiciatis aperiam.
-                    - Expedita animi dolores.
+                    - Ab expedita est molestiae consequuntur.
+                    - Et eos.
+                    - Ut saepe odit ut quasi.
             name:
                 type: string
                 description: Output only. The resource name of this note (e.g. 'notes/{uuid}').
@@ -1553,24 +2193,24 @@ definitions:
                     $ref: '#/definitions/Permission'
                 description: Output only. The list of permissions set on the note.
                 example:
-                    - deleted: true
-                      email: Expedita commodi autem.
+                    - deleted: false
+                      email: Expedita omnis quos possimus.
                       family: {}
                       group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
+                        email: Sunt ut tempore.
+                      name: Quasi velit.
                       role: WRITER
                       user:
-                        email: Et fugiat deserunt.
-                    - deleted: true
-                      email: Expedita commodi autem.
+                        email: Minus odio.
+                    - deleted: false
+                      email: Expedita omnis quos possimus.
                       family: {}
                       group:
-                        email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                      name: Dolor dolores.
+                        email: Sunt ut tempore.
+                      name: Quasi velit.
                       role: WRITER
                       user:
-                        email: Et fugiat deserunt.
+                        email: Minus odio.
             pinned:
                 type: boolean
                 description: Whether the note is pinned.
@@ -1596,98 +2236,143 @@ definitions:
             archived: false
             attachments:
                 - mimeType:
-                    - Quisquam dolores nemo.
-                    - Et voluptatem ratione.
-                    - Commodi et tempora corporis ut.
-                    - Cum eius nam corrupti distinctio eum.
-                  name: Atque at velit possimus exercitationem tenetur quis.
+                    - Praesentium ea et fugiat.
+                    - Error tempore.
+                  name: Eum eaque dolor dolores et recusandae expedita.
                 - mimeType:
-                    - Quisquam dolores nemo.
-                    - Et voluptatem ratione.
-                    - Commodi et tempora corporis ut.
-                    - Cum eius nam corrupti distinctio eum.
-                  name: Atque at velit possimus exercitationem tenetur quis.
-                - mimeType:
-                    - Quisquam dolores nemo.
-                    - Et voluptatem ratione.
-                    - Commodi et tempora corporis ut.
-                    - Cum eius nam corrupti distinctio eum.
-                  name: Atque at velit possimus exercitationem tenetur quis.
-                - mimeType:
-                    - Quisquam dolores nemo.
-                    - Et voluptatem ratione.
-                    - Commodi et tempora corporis ut.
-                    - Cum eius nam corrupti distinctio eum.
-                  name: Atque at velit possimus exercitationem tenetur quis.
+                    - Praesentium ea et fugiat.
+                    - Error tempore.
+                  name: Eum eaque dolor dolores et recusandae expedita.
             body:
                 list:
                     listItems:
-                        - checked: true
+                        - checked: false
                           childListItems:
                             - {}
                             - {}
+                            - {}
                           text:
-                            text: Provident est minima beatae accusamus.
-                        - checked: true
+                            formatting:
+                                lineStyles:
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                textStyles:
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                            text: Voluptatum et voluptatem.
+                        - checked: false
                           childListItems:
                             - {}
                             - {}
-                          text:
-                            text: Provident est minima beatae accusamus.
-                        - checked: true
-                          childListItems:
-                            - {}
                             - {}
                           text:
-                            text: Provident est minima beatae accusamus.
-                        - checked: true
-                          childListItems:
-                            - {}
-                            - {}
-                          text:
-                            text: Provident est minima beatae accusamus.
+                            formatting:
+                                lineStyles:
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                    - line: 5993544713644754710
+                                      style: HEADING_3
+                                textStyles:
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                                    - bold: false
+                                      end: 3078972046942485963
+                                      italic: true
+                                      start: 1801384014646459667
+                                      underline: false
+                            text: Voluptatum et voluptatem.
                 text:
-                    text: Provident est minima beatae accusamus.
-            color: THEME_SHORE
-            createTime: Iusto eos.
+                    formatting:
+                        lineStyles:
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                            - line: 5993544713644754710
+                              style: HEADING_3
+                        textStyles:
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                            - bold: false
+                              end: 3078972046942485963
+                              italic: true
+                              start: 1801384014646459667
+                              underline: false
+                    text: Voluptatum et voluptatem.
+            color: GRAY
+            createTime: Omnis sint quas qui.
             labels:
-                - Itaque eos quia magnam debitis quos.
-                - Neque necessitatibus nam omnis sit.
-                - Laudantium dolorem.
-            name: Necessitatibus ea reprehenderit veritatis molestiae tempora.
+                - Est omnis hic velit voluptas.
+                - Aliquid aut.
+            name: Eum dolores.
             permissions:
-                - deleted: true
-                  email: Expedita commodi autem.
+                - deleted: false
+                  email: Expedita omnis quos possimus.
                   family: {}
                   group:
-                    email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                  name: Dolor dolores.
+                    email: Sunt ut tempore.
+                  name: Quasi velit.
                   role: WRITER
                   user:
-                    email: Et fugiat deserunt.
-                - deleted: true
-                  email: Expedita commodi autem.
+                    email: Minus odio.
+                - deleted: false
+                  email: Expedita omnis quos possimus.
                   family: {}
                   group:
-                    email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                  name: Dolor dolores.
+                    email: Sunt ut tempore.
+                  name: Quasi velit.
                   role: WRITER
                   user:
-                    email: Et fugiat deserunt.
-                - deleted: true
-                  email: Expedita commodi autem.
+                    email: Minus odio.
+                - deleted: false
+                  email: Expedita omnis quos possimus.
                   family: {}
                   group:
-                    email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-                  name: Dolor dolores.
+                    email: Sunt ut tempore.
+                  name: Quasi velit.
                   role: WRITER
                   user:
-                    email: Et fugiat deserunt.
-            pinned: true
-            title: Saepe odit ut quasi ipsum.
-            trashTime: Et eos.
-            trashed: false
-            updateTime: Ab expedita est molestiae consequuntur.
+                    email: Minus odio.
+            pinned: false
+            title: Praesentium ipsum perferendis illo nesciunt delectus itaque.
+            trashTime: Delectus neque necessitatibus nam omnis sit cum.
+            trashed: true
+            updateTime: Eos quia magnam debitis.
     NoteRequest:
         title: NoteRequest
         type: object
@@ -1701,7 +2386,7 @@ definitions:
             color:
                 type: string
                 description: The color of the note.
-                example: THEME_BAMBOO
+                example: GREEN
                 enum:
                     - DEFAULT
                     - RED
@@ -1727,13 +2412,11 @@ definitions:
                 type: array
                 items:
                     type: string
-                    example: Hic velit voluptas accusamus aliquid aut dignissimos.
+                    example: Modi sit possimus.
                 description: The labels assigned to this note.
                 example:
-                    - Sunt autem.
-                    - Enim quia tempore qui.
-                    - Voluptates accusamus.
-                    - In itaque.
+                    - Cumque corrupti et dignissimos.
+                    - Dolore harum vitae qui maxime.
             pinned:
                 type: boolean
                 description: Whether the note is pinned.
@@ -1741,11 +2424,11 @@ definitions:
             title:
                 type: string
                 description: The title of the note.
-                example: l9n
+                example: 2yp
                 maxLength: 1000
         description: Request payload for creating or updating a note.
         example:
-            archived: true
+            archived: false
             body:
                 list:
                     listItems:
@@ -1753,35 +2436,145 @@ definitions:
                           childListItems:
                             - {}
                             - {}
-                            - {}
-                            - {}
                           text:
+                            formatting:
+                                lineStyles:
+                                    - line: 2220938063242509591
+                                      style: HEADING_3
+                                    - line: 2220938063242509591
+                                      style: HEADING_3
+                                    - line: 2220938063242509591
+                                      style: HEADING_3
+                                textStyles:
+                                    - bold: false
+                                      end: 567344061154158844
+                                      italic: false
+                                      start: 3629845842309292886
+                                      underline: true
+                                    - bold: false
+                                      end: 567344061154158844
+                                      italic: false
+                                      start: 3629845842309292886
+                                      underline: true
+                                    - bold: false
+                                      end: 567344061154158844
+                                      italic: false
+                                      start: 3629845842309292886
+                                      underline: true
+                                    - bold: false
+                                      end: 567344061154158844
+                                      italic: false
+                                      start: 3629845842309292886
+                                      underline: true
                             text: Maiores provident ut qui quia aut.
                         - checked: false
                           childListItems:
                             - {}
                             - {}
-                            - {}
-                            - {}
                           text:
+                            formatting:
+                                lineStyles:
+                                    - line: 2220938063242509591
+                                      style: HEADING_3
+                                    - line: 2220938063242509591
+                                      style: HEADING_3
+                                    - line: 2220938063242509591
+                                      style: HEADING_3
+                                textStyles:
+                                    - bold: false
+                                      end: 567344061154158844
+                                      italic: false
+                                      start: 3629845842309292886
+                                      underline: true
+                                    - bold: false
+                                      end: 567344061154158844
+                                      italic: false
+                                      start: 3629845842309292886
+                                      underline: true
+                                    - bold: false
+                                      end: 567344061154158844
+                                      italic: false
+                                      start: 3629845842309292886
+                                      underline: true
+                                    - bold: false
+                                      end: 567344061154158844
+                                      italic: false
+                                      start: 3629845842309292886
+                                      underline: true
                             text: Maiores provident ut qui quia aut.
                         - checked: false
                           childListItems:
                             - {}
                             - {}
-                            - {}
-                            - {}
                           text:
+                            formatting:
+                                lineStyles:
+                                    - line: 2220938063242509591
+                                      style: HEADING_3
+                                    - line: 2220938063242509591
+                                      style: HEADING_3
+                                    - line: 2220938063242509591
+                                      style: HEADING_3
+                                textStyles:
+                                    - bold: false
+                                      end: 567344061154158844
+                                      italic: false
+                                      start: 3629845842309292886
+                                      underline: true
+                                    - bold: false
+                                      end: 567344061154158844
+                                      italic: false
+                                      start: 3629845842309292886
+                                      underline: true
+                                    - bold: false
+                                      end: 567344061154158844
+                                      italic: false
+                                      start: 3629845842309292886
+                                      underline: true
+                                    - bold: false
+                                      end: 567344061154158844
+                                      italic: false
+                                      start: 3629845842309292886
+                                      underline: true
                             text: Maiores provident ut qui quia aut.
                 text:
+                    formatting:
+                        lineStyles:
+                            - line: 2220938063242509591
+                              style: HEADING_3
+                            - line: 2220938063242509591
+                              style: HEADING_3
+                            - line: 2220938063242509591
+                              style: HEADING_3
+                        textStyles:
+                            - bold: false
+                              end: 567344061154158844
+                              italic: false
+                              start: 3629845842309292886
+                              underline: true
+                            - bold: false
+                              end: 567344061154158844
+                              italic: false
+                              start: 3629845842309292886
+                              underline: true
+                            - bold: false
+                              end: 567344061154158844
+                              italic: false
+                              start: 3629845842309292886
+                              underline: true
+                            - bold: false
+                              end: 567344061154158844
+                              italic: false
+                              start: 3629845842309292886
+                              underline: true
                     text: Maiores provident ut qui quia aut.
-            color: GREEN
+            color: PURPLE
             labels:
-                - Modi sit possimus.
-                - Aut cumque corrupti et.
-                - Placeat dolore harum vitae qui maxime est.
-            pinned: false
-            title: z2y
+                - Omnis officia est aut corporis.
+                - Accusamus voluptates incidunt culpa.
+                - Est delectus et omnis beatae.
+            pinned: true
+            title: jkp
     Permission:
         title: Permission
         type: object
@@ -1793,7 +2586,7 @@ definitions:
             email:
                 type: string
                 description: The email associated with the member.
-                example: Consequatur ex quasi earum et.
+                example: Aut modi beatae vel aut.
             family:
                 $ref: '#/definitions/Family'
             group:
@@ -1801,11 +2594,11 @@ definitions:
             name:
                 type: string
                 description: Output only. The resource name.
-                example: Quaerat nostrum sed.
+                example: Quis aspernatur perspiciatis fugit.
             role:
                 type: string
                 description: The role granted by this permission.
-                example: READER
+                example: OWNER
                 enum:
                     - ROLE_UNSPECIFIED
                     - OWNER
@@ -1815,15 +2608,15 @@ definitions:
                 $ref: '#/definitions/User'
         description: A single permission on the note. Associates a member with a role.
         example:
-            deleted: true
-            email: Nisi veniam provident.
+            deleted: false
+            email: Expedita animi dolores.
             family: {}
             group:
-                email: Tempore aspernatur quasi velit voluptatum maiores expedita.
-            name: Quasi tempore.
-            role: OWNER
+                email: Sunt ut tempore.
+            name: Sit quidem porro consequuntur perspiciatis.
+            role: ROLE_UNSPECIFIED
             user:
-                email: Et fugiat deserunt.
+                email: Minus odio.
     Section:
         title: Section
         type: object
@@ -1836,43 +2629,230 @@ definitions:
         example:
             list:
                 listItems:
-                    - checked: true
+                    - checked: false
                       childListItems:
                         - {}
                         - {}
+                        - {}
                       text:
-                        text: Provident est minima beatae accusamus.
-                    - checked: true
+                        formatting:
+                            lineStyles:
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                            textStyles:
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                        text: Voluptatum et voluptatem.
+                    - checked: false
                       childListItems:
                         - {}
                         - {}
-                      text:
-                        text: Provident est minima beatae accusamus.
-                    - checked: true
-                      childListItems:
-                        - {}
                         - {}
                       text:
-                        text: Provident est minima beatae accusamus.
-                    - checked: true
-                      childListItems:
-                        - {}
-                        - {}
-                      text:
-                        text: Provident est minima beatae accusamus.
+                        formatting:
+                            lineStyles:
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                                - line: 5993544713644754710
+                                  style: HEADING_3
+                            textStyles:
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                                - bold: false
+                                  end: 3078972046942485963
+                                  italic: true
+                                  start: 1801384014646459667
+                                  underline: false
+                        text: Voluptatum et voluptatem.
             text:
-                text: Provident est minima beatae accusamus.
+                formatting:
+                    lineStyles:
+                        - line: 5993544713644754710
+                          style: HEADING_3
+                        - line: 5993544713644754710
+                          style: HEADING_3
+                        - line: 5993544713644754710
+                          style: HEADING_3
+                    textStyles:
+                        - bold: false
+                          end: 3078972046942485963
+                          italic: true
+                          start: 1801384014646459667
+                          underline: false
+                        - bold: false
+                          end: 3078972046942485963
+                          italic: true
+                          start: 1801384014646459667
+                          underline: false
+                        - bold: false
+                          end: 3078972046942485963
+                          italic: true
+                          start: 1801384014646459667
+                          underline: false
+                text: Voluptatum et voluptatem.
     TextContent:
         title: TextContent
         type: object
         properties:
+            formatting:
+                $ref: '#/definitions/TextFormatting'
             text:
                 type: string
                 description: The text content.
                 example: Ut earum unde assumenda in omnis nulla.
         description: The block of text for a single text section or list item.
         example:
-            text: Sunt ipsam numquam.
+            formatting:
+                lineStyles:
+                    - line: 5993544713644754710
+                      style: HEADING_3
+                    - line: 5993544713644754710
+                      style: HEADING_3
+                    - line: 5993544713644754710
+                      style: HEADING_3
+                textStyles:
+                    - bold: false
+                      end: 3078972046942485963
+                      italic: true
+                      start: 1801384014646459667
+                      underline: false
+                    - bold: false
+                      end: 3078972046942485963
+                      italic: true
+                      start: 1801384014646459667
+                      underline: false
+                    - bold: false
+                      end: 3078972046942485963
+                      italic: true
+                      start: 1801384014646459667
+                      underline: false
+            text: Quasi earum et.
+    TextFormatting:
+        title: TextFormatting
+        type: object
+        properties:
+            lineStyles:
+                type: array
+                items:
+                    $ref: '#/definitions/LineStyle'
+                description: Heading lines, in increasing line order. Lines not listed are normal text.
+                example:
+                    - line: 5993544713644754710
+                      style: HEADING_3
+                    - line: 5993544713644754710
+                      style: HEADING_3
+                    - line: 5993544713644754710
+                      style: HEADING_3
+                    - line: 5993544713644754710
+                      style: HEADING_3
+            textStyles:
+                type: array
+                items:
+                    $ref: '#/definitions/TextStyle'
+                description: Bold, italic and underline ranges, sorted by start and not overlapping.
+                example:
+                    - bold: false
+                      end: 3078972046942485963
+                      italic: true
+                      start: 1801384014646459667
+                      underline: false
+                    - bold: false
+                      end: 3078972046942485963
+                      italic: true
+                      start: 1801384014646459667
+                      underline: false
+        description: Formatting of a block of text. Lines are separated by \n. Offsets count UTF-16 code units, as JavaScript strings do.
+        example:
+            lineStyles:
+                - line: 5993544713644754710
+                  style: HEADING_3
+                - line: 5993544713644754710
+                  style: HEADING_3
+                - line: 5993544713644754710
+                  style: HEADING_3
+            textStyles:
+                - bold: false
+                  end: 3078972046942485963
+                  italic: true
+                  start: 1801384014646459667
+                  underline: false
+                - bold: false
+                  end: 3078972046942485963
+                  italic: true
+                  start: 1801384014646459667
+                  underline: false
+                - bold: false
+                  end: 3078972046942485963
+                  italic: true
+                  start: 1801384014646459667
+                  underline: false
+                - bold: false
+                  end: 3078972046942485963
+                  italic: true
+                  start: 1801384014646459667
+                  underline: false
+    TextStyle:
+        title: TextStyle
+        type: object
+        properties:
+            bold:
+                type: boolean
+                example: true
+            end:
+                type: integer
+                description: End offset, exclusive; greater than start.
+                example: 330372009776848351
+                format: int64
+                minimum: 1
+            italic:
+                type: boolean
+                example: true
+            start:
+                type: integer
+                description: Start offset, inclusive.
+                example: 3295292065518700175
+                format: int64
+                minimum: 0
+            underline:
+                type: boolean
+                example: true
+        description: Character styles over a range of the text. At least one style is true.
+        example:
+            bold: false
+            end: 829388204778909226
+            italic: true
+            start: 2328123625687973758
+            underline: true
+        required:
+            - start
+            - end
     User:
         title: User
         type: object
@@ -1880,7 +2860,7 @@ definitions:
             email:
                 type: string
                 description: The user's email.
-                example: Officiis quam et nisi itaque dolor quis.
+                example: Necessitatibus cum quasi tempore omnis.
         description: Describes a single user.
         example:
-            email: Perspiciatis fugit sunt eaque aut.
+            email: Nisi veniam provident.

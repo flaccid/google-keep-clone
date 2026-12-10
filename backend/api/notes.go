@@ -39,6 +39,13 @@ func bodyFields(body *notes.Section) (bodyType *string, bodyText *string, listIt
 	return nil, nil, nil
 }
 
+func bodyFormatting(body *notes.Section) *notes.TextFormatting {
+	if body == nil || body.List != nil || body.Text == nil {
+		return nil
+	}
+	return body.Text.Formatting
+}
+
 func (s *NotesService) Create(ctx context.Context, p *notes.CreatePayload) (res *notes.Note, err error) {
 	owner := store.OwnerFromContext(ctx)
 
@@ -72,7 +79,7 @@ func (s *NotesService) Create(ctx context.Context, p *notes.CreatePayload) (res 
 	if bodyText != nil {
 		bodyTextVal = *bodyText
 	}
-	return s.noteStore.Create(ctx, owner, title, bodyType, bodyTextVal, color, pinned, archived, p.Note.Labels, listItems)
+	return s.noteStore.CreateFormatted(ctx, owner, title, bodyType, bodyTextVal, bodyFormatting(p.Note.Body), color, pinned, archived, p.Note.Labels, listItems)
 }
 
 func (s *NotesService) Get(ctx context.Context, p *notes.GetPayload) (res *notes.Note, err error) {
@@ -101,9 +108,9 @@ func (s *NotesService) Update(ctx context.Context, p *notes.UpdatePayload) (res 
 
 	bodyType, bodyText, listItems := bodyFields(p.Note.Body)
 
-	return s.noteStore.Update(ctx, owner, id,
+	return s.noteStore.UpdateFormatted(ctx, owner, id,
 		p.Note.Title,
-		bodyType, bodyText,
+		bodyType, bodyText, bodyFormatting(p.Note.Body),
 		color, p.Note.Pinned, p.Note.Archived,
 		p.Note.Labels, listItems,
 	)

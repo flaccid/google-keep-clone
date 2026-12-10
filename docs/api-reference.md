@@ -46,6 +46,29 @@ The `body` field is a JSON object with a `type` discriminator:
 ] }
 ```
 
+### Text formatting (extension)
+
+Not part of the Google Keep API. A text body may carry `formatting` next to
+its plain `text`; clients that ignore it see unformatted text.
+
+```json
+{ "text": {
+  "text": "Shopping\nGet milk and bread",
+  "formatting": {
+    "lineStyles": [{ "line": 0, "style": "HEADING_1" }],
+    "textStyles": [{ "start": 13, "end": 17, "bold": true, "underline": true }]
+  }
+} }
+```
+
+- `lineStyles`: heading lines (`HEADING_1`, `HEADING_2` or `HEADING_3`), zero-based
+  line index, increasing; unlisted lines are normal text.
+- `textStyles`: bold, italic and underline ranges in UTF-16 code units
+  (`start` inclusive, `end` exclusive), sorted and not overlapping; each sets at
+  least one style.
+- Writing a text body without `formatting` keeps the existing formatting only
+  when the text is unchanged; otherwise the formatting is removed.
+
 ### Colour values
 
 ```

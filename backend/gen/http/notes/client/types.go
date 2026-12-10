@@ -361,6 +361,40 @@ type SectionRequestBodyRequestBody struct {
 type TextContentRequestBodyRequestBody struct {
 	// The text content.
 	Text *string `form:"text,omitempty" json:"text,omitempty" xml:"text,omitempty"`
+	// Extension (not in the Google Keep API): rich text formatting of a note
+	// body's text. text stays the plain text; clients that ignore formatting see
+	// unformatted text.
+	Formatting *TextFormattingRequestBodyRequestBody `form:"formatting,omitempty" json:"formatting,omitempty" xml:"formatting,omitempty"`
+}
+
+// TextFormattingRequestBodyRequestBody is used to define fields on request
+// body types.
+type TextFormattingRequestBodyRequestBody struct {
+	// Heading lines, in increasing line order. Lines not listed are normal text.
+	LineStyles []*LineStyleRequestBodyRequestBody `form:"lineStyles,omitempty" json:"lineStyles,omitempty" xml:"lineStyles,omitempty"`
+	// Bold, italic and underline ranges, sorted by start and not overlapping.
+	TextStyles []*TextStyleRequestBodyRequestBody `form:"textStyles,omitempty" json:"textStyles,omitempty" xml:"textStyles,omitempty"`
+}
+
+// LineStyleRequestBodyRequestBody is used to define fields on request body
+// types.
+type LineStyleRequestBodyRequestBody struct {
+	// Zero-based line index.
+	Line int `form:"line" json:"line" xml:"line"`
+	// The line's heading level.
+	Style string `form:"style" json:"style" xml:"style"`
+}
+
+// TextStyleRequestBodyRequestBody is used to define fields on request body
+// types.
+type TextStyleRequestBodyRequestBody struct {
+	// Start offset, inclusive.
+	Start int `form:"start" json:"start" xml:"start"`
+	// End offset, exclusive; greater than start.
+	End       int   `form:"end" json:"end" xml:"end"`
+	Bold      *bool `form:"bold,omitempty" json:"bold,omitempty" xml:"bold,omitempty"`
+	Italic    *bool `form:"italic,omitempty" json:"italic,omitempty" xml:"italic,omitempty"`
+	Underline *bool `form:"underline,omitempty" json:"underline,omitempty" xml:"underline,omitempty"`
 }
 
 // ListContentRequestBodyRequestBody is used to define fields on request body
@@ -437,6 +471,37 @@ type SectionResponseBody struct {
 type TextContentResponseBody struct {
 	// The text content.
 	Text *string `form:"text,omitempty" json:"text,omitempty" xml:"text,omitempty"`
+	// Extension (not in the Google Keep API): rich text formatting of a note
+	// body's text. text stays the plain text; clients that ignore formatting see
+	// unformatted text.
+	Formatting *TextFormattingResponseBody `form:"formatting,omitempty" json:"formatting,omitempty" xml:"formatting,omitempty"`
+}
+
+// TextFormattingResponseBody is used to define fields on response body types.
+type TextFormattingResponseBody struct {
+	// Heading lines, in increasing line order. Lines not listed are normal text.
+	LineStyles []*LineStyleResponseBody `form:"lineStyles,omitempty" json:"lineStyles,omitempty" xml:"lineStyles,omitempty"`
+	// Bold, italic and underline ranges, sorted by start and not overlapping.
+	TextStyles []*TextStyleResponseBody `form:"textStyles,omitempty" json:"textStyles,omitempty" xml:"textStyles,omitempty"`
+}
+
+// LineStyleResponseBody is used to define fields on response body types.
+type LineStyleResponseBody struct {
+	// Zero-based line index.
+	Line *int `form:"line,omitempty" json:"line,omitempty" xml:"line,omitempty"`
+	// The line's heading level.
+	Style *string `form:"style,omitempty" json:"style,omitempty" xml:"style,omitempty"`
+}
+
+// TextStyleResponseBody is used to define fields on response body types.
+type TextStyleResponseBody struct {
+	// Start offset, inclusive.
+	Start *int `form:"start,omitempty" json:"start,omitempty" xml:"start,omitempty"`
+	// End offset, exclusive; greater than start.
+	End       *int  `form:"end,omitempty" json:"end,omitempty" xml:"end,omitempty"`
+	Bold      *bool `form:"bold,omitempty" json:"bold,omitempty" xml:"bold,omitempty"`
+	Italic    *bool `form:"italic,omitempty" json:"italic,omitempty" xml:"italic,omitempty"`
+	Underline *bool `form:"underline,omitempty" json:"underline,omitempty" xml:"underline,omitempty"`
 }
 
 // ListContentResponseBody is used to define fields on response body types.
@@ -1072,6 +1137,11 @@ func NewRestoreNoteOK(body *RestoreResponseBody) *notes.Note {
 
 // ValidateCreateResponseBody runs the validations defined on CreateResponseBody
 func ValidateCreateResponseBody(body *CreateResponseBody) (err error) {
+	if body.Body != nil {
+		if err2 := ValidateSectionResponseBody(body.Body); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
 	for _, e := range body.Permissions {
 		if e != nil {
 			if err2 := ValidatePermissionResponseBody(e); err2 != nil {
@@ -1089,6 +1159,11 @@ func ValidateCreateResponseBody(body *CreateResponseBody) (err error) {
 
 // ValidateGetResponseBody runs the validations defined on GetResponseBody
 func ValidateGetResponseBody(body *GetResponseBody) (err error) {
+	if body.Body != nil {
+		if err2 := ValidateSectionResponseBody(body.Body); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
 	for _, e := range body.Permissions {
 		if e != nil {
 			if err2 := ValidatePermissionResponseBody(e); err2 != nil {
@@ -1118,6 +1193,11 @@ func ValidateListResponseBody(body *ListResponseBody) (err error) {
 
 // ValidateUpdateResponseBody runs the validations defined on UpdateResponseBody
 func ValidateUpdateResponseBody(body *UpdateResponseBody) (err error) {
+	if body.Body != nil {
+		if err2 := ValidateSectionResponseBody(body.Body); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
 	for _, e := range body.Permissions {
 		if e != nil {
 			if err2 := ValidatePermissionResponseBody(e); err2 != nil {
@@ -1135,6 +1215,11 @@ func ValidateUpdateResponseBody(body *UpdateResponseBody) (err error) {
 
 // ValidatePinResponseBody runs the validations defined on PinResponseBody
 func ValidatePinResponseBody(body *PinResponseBody) (err error) {
+	if body.Body != nil {
+		if err2 := ValidateSectionResponseBody(body.Body); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
 	for _, e := range body.Permissions {
 		if e != nil {
 			if err2 := ValidatePermissionResponseBody(e); err2 != nil {
@@ -1152,6 +1237,11 @@ func ValidatePinResponseBody(body *PinResponseBody) (err error) {
 
 // ValidateUnpinResponseBody runs the validations defined on UnpinResponseBody
 func ValidateUnpinResponseBody(body *UnpinResponseBody) (err error) {
+	if body.Body != nil {
+		if err2 := ValidateSectionResponseBody(body.Body); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
 	for _, e := range body.Permissions {
 		if e != nil {
 			if err2 := ValidatePermissionResponseBody(e); err2 != nil {
@@ -1170,6 +1260,11 @@ func ValidateUnpinResponseBody(body *UnpinResponseBody) (err error) {
 // ValidateArchiveResponseBody runs the validations defined on
 // ArchiveResponseBody
 func ValidateArchiveResponseBody(body *ArchiveResponseBody) (err error) {
+	if body.Body != nil {
+		if err2 := ValidateSectionResponseBody(body.Body); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
 	for _, e := range body.Permissions {
 		if e != nil {
 			if err2 := ValidatePermissionResponseBody(e); err2 != nil {
@@ -1188,6 +1283,11 @@ func ValidateArchiveResponseBody(body *ArchiveResponseBody) (err error) {
 // ValidateUnarchiveResponseBody runs the validations defined on
 // UnarchiveResponseBody
 func ValidateUnarchiveResponseBody(body *UnarchiveResponseBody) (err error) {
+	if body.Body != nil {
+		if err2 := ValidateSectionResponseBody(body.Body); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
 	for _, e := range body.Permissions {
 		if e != nil {
 			if err2 := ValidatePermissionResponseBody(e); err2 != nil {
@@ -1205,6 +1305,11 @@ func ValidateUnarchiveResponseBody(body *UnarchiveResponseBody) (err error) {
 
 // ValidateTrashResponseBody runs the validations defined on TrashResponseBody
 func ValidateTrashResponseBody(body *TrashResponseBody) (err error) {
+	if body.Body != nil {
+		if err2 := ValidateSectionResponseBody(body.Body); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
 	for _, e := range body.Permissions {
 		if e != nil {
 			if err2 := ValidatePermissionResponseBody(e); err2 != nil {
@@ -1223,6 +1328,11 @@ func ValidateTrashResponseBody(body *TrashResponseBody) (err error) {
 // ValidateRestoreResponseBody runs the validations defined on
 // RestoreResponseBody
 func ValidateRestoreResponseBody(body *RestoreResponseBody) (err error) {
+	if body.Body != nil {
+		if err2 := ValidateSectionResponseBody(body.Body); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
 	for _, e := range body.Permissions {
 		if e != nil {
 			if err2 := ValidatePermissionResponseBody(e); err2 != nil {
@@ -1238,12 +1348,236 @@ func ValidateRestoreResponseBody(body *RestoreResponseBody) (err error) {
 	return
 }
 
+// ValidateSectionRequestBodyRequestBody runs the validations defined on
+// SectionRequestBodyRequestBody
+func ValidateSectionRequestBodyRequestBody(body *SectionRequestBodyRequestBody) (err error) {
+	if body.Text != nil {
+		if err2 := ValidateTextContentRequestBodyRequestBody(body.Text); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
+	if body.List != nil {
+		if err2 := ValidateListContentRequestBodyRequestBody(body.List); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
+	return
+}
+
+// ValidateTextContentRequestBodyRequestBody runs the validations defined on
+// TextContentRequestBodyRequestBody
+func ValidateTextContentRequestBodyRequestBody(body *TextContentRequestBodyRequestBody) (err error) {
+	if body.Formatting != nil {
+		if err2 := ValidateTextFormattingRequestBodyRequestBody(body.Formatting); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
+	return
+}
+
+// ValidateTextFormattingRequestBodyRequestBody runs the validations defined on
+// TextFormattingRequestBodyRequestBody
+func ValidateTextFormattingRequestBodyRequestBody(body *TextFormattingRequestBodyRequestBody) (err error) {
+	for _, e := range body.LineStyles {
+		if e != nil {
+			if err2 := ValidateLineStyleRequestBodyRequestBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
+		}
+	}
+	for _, e := range body.TextStyles {
+		if e != nil {
+			if err2 := ValidateTextStyleRequestBodyRequestBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
+		}
+	}
+	return
+}
+
+// ValidateLineStyleRequestBodyRequestBody runs the validations defined on
+// LineStyleRequestBodyRequestBody
+func ValidateLineStyleRequestBodyRequestBody(body *LineStyleRequestBodyRequestBody) (err error) {
+	if body.Line < 0 {
+		err = goa.MergeErrors(err, goa.InvalidRangeError("body.line", body.Line, 0, true))
+	}
+	if !(body.Style == "HEADING_1" || body.Style == "HEADING_2" || body.Style == "HEADING_3") {
+		err = goa.MergeErrors(err, goa.InvalidEnumValueError("body.style", body.Style, []any{"HEADING_1", "HEADING_2", "HEADING_3"}))
+	}
+	return
+}
+
+// ValidateTextStyleRequestBodyRequestBody runs the validations defined on
+// TextStyleRequestBodyRequestBody
+func ValidateTextStyleRequestBodyRequestBody(body *TextStyleRequestBodyRequestBody) (err error) {
+	if body.Start < 0 {
+		err = goa.MergeErrors(err, goa.InvalidRangeError("body.start", body.Start, 0, true))
+	}
+	if body.End < 1 {
+		err = goa.MergeErrors(err, goa.InvalidRangeError("body.end", body.End, 1, true))
+	}
+	return
+}
+
+// ValidateListContentRequestBodyRequestBody runs the validations defined on
+// ListContentRequestBodyRequestBody
+func ValidateListContentRequestBodyRequestBody(body *ListContentRequestBodyRequestBody) (err error) {
+	for _, e := range body.ListItems {
+		if e != nil {
+			if err2 := ValidateListItemRequestBodyRequestBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
+		}
+	}
+	return
+}
+
+// ValidateListItemRequestBodyRequestBody runs the validations defined on
+// ListItemRequestBodyRequestBody
+func ValidateListItemRequestBodyRequestBody(body *ListItemRequestBodyRequestBody) (err error) {
+	if body.Text != nil {
+		if err2 := ValidateTextContentRequestBodyRequestBody(body.Text); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
+	for _, e := range body.ChildListItems {
+		if e != nil {
+			if err2 := ValidateListItemRequestBodyRequestBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
+		}
+	}
+	return
+}
+
 // ValidatePermissionRequestBodyRequestBody runs the validations defined on
 // PermissionRequestBodyRequestBody
 func ValidatePermissionRequestBodyRequestBody(body *PermissionRequestBodyRequestBody) (err error) {
 	if body.Role != nil {
 		if !(*body.Role == "ROLE_UNSPECIFIED" || *body.Role == "OWNER" || *body.Role == "WRITER" || *body.Role == "READER") {
 			err = goa.MergeErrors(err, goa.InvalidEnumValueError("body.role", *body.Role, []any{"ROLE_UNSPECIFIED", "OWNER", "WRITER", "READER"}))
+		}
+	}
+	return
+}
+
+// ValidateSectionResponseBody runs the validations defined on
+// SectionResponseBody
+func ValidateSectionResponseBody(body *SectionResponseBody) (err error) {
+	if body.Text != nil {
+		if err2 := ValidateTextContentResponseBody(body.Text); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
+	if body.List != nil {
+		if err2 := ValidateListContentResponseBody(body.List); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
+	return
+}
+
+// ValidateTextContentResponseBody runs the validations defined on
+// TextContentResponseBody
+func ValidateTextContentResponseBody(body *TextContentResponseBody) (err error) {
+	if body.Formatting != nil {
+		if err2 := ValidateTextFormattingResponseBody(body.Formatting); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
+	return
+}
+
+// ValidateTextFormattingResponseBody runs the validations defined on
+// TextFormattingResponseBody
+func ValidateTextFormattingResponseBody(body *TextFormattingResponseBody) (err error) {
+	for _, e := range body.LineStyles {
+		if e != nil {
+			if err2 := ValidateLineStyleResponseBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
+		}
+	}
+	for _, e := range body.TextStyles {
+		if e != nil {
+			if err2 := ValidateTextStyleResponseBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
+		}
+	}
+	return
+}
+
+// ValidateLineStyleResponseBody runs the validations defined on
+// LineStyleResponseBody
+func ValidateLineStyleResponseBody(body *LineStyleResponseBody) (err error) {
+	if body.Line == nil {
+		err = goa.MergeErrors(err, goa.MissingFieldError("line", "body"))
+	}
+	if body.Style == nil {
+		err = goa.MergeErrors(err, goa.MissingFieldError("style", "body"))
+	}
+	if body.Line != nil {
+		if *body.Line < 0 {
+			err = goa.MergeErrors(err, goa.InvalidRangeError("body.line", *body.Line, 0, true))
+		}
+	}
+	if body.Style != nil {
+		if !(*body.Style == "HEADING_1" || *body.Style == "HEADING_2" || *body.Style == "HEADING_3") {
+			err = goa.MergeErrors(err, goa.InvalidEnumValueError("body.style", *body.Style, []any{"HEADING_1", "HEADING_2", "HEADING_3"}))
+		}
+	}
+	return
+}
+
+// ValidateTextStyleResponseBody runs the validations defined on
+// TextStyleResponseBody
+func ValidateTextStyleResponseBody(body *TextStyleResponseBody) (err error) {
+	if body.Start == nil {
+		err = goa.MergeErrors(err, goa.MissingFieldError("start", "body"))
+	}
+	if body.End == nil {
+		err = goa.MergeErrors(err, goa.MissingFieldError("end", "body"))
+	}
+	if body.Start != nil {
+		if *body.Start < 0 {
+			err = goa.MergeErrors(err, goa.InvalidRangeError("body.start", *body.Start, 0, true))
+		}
+	}
+	if body.End != nil {
+		if *body.End < 1 {
+			err = goa.MergeErrors(err, goa.InvalidRangeError("body.end", *body.End, 1, true))
+		}
+	}
+	return
+}
+
+// ValidateListContentResponseBody runs the validations defined on
+// ListContentResponseBody
+func ValidateListContentResponseBody(body *ListContentResponseBody) (err error) {
+	for _, e := range body.ListItems {
+		if e != nil {
+			if err2 := ValidateListItemResponseBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
+		}
+	}
+	return
+}
+
+// ValidateListItemResponseBody runs the validations defined on
+// ListItemResponseBody
+func ValidateListItemResponseBody(body *ListItemResponseBody) (err error) {
+	if body.Text != nil {
+		if err2 := ValidateTextContentResponseBody(body.Text); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
+	for _, e := range body.ChildListItems {
+		if e != nil {
+			if err2 := ValidateListItemResponseBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
 		}
 	}
 	return
@@ -1262,6 +1596,11 @@ func ValidatePermissionResponseBody(body *PermissionResponseBody) (err error) {
 
 // ValidateNoteResponseBody runs the validations defined on NoteResponseBody
 func ValidateNoteResponseBody(body *NoteResponseBody) (err error) {
+	if body.Body != nil {
+		if err2 := ValidateSectionResponseBody(body.Body); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
 	for _, e := range body.Permissions {
 		if e != nil {
 			if err2 := ValidatePermissionResponseBody(e); err2 != nil {

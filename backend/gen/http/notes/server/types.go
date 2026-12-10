@@ -362,6 +362,37 @@ type SectionResponseBody struct {
 type TextContentResponseBody struct {
 	// The text content.
 	Text *string `form:"text,omitempty" json:"text,omitempty" xml:"text,omitempty"`
+	// Extension (not in the Google Keep API): rich text formatting of a note
+	// body's text. text stays the plain text; clients that ignore formatting see
+	// unformatted text.
+	Formatting *TextFormattingResponseBody `form:"formatting,omitempty" json:"formatting,omitempty" xml:"formatting,omitempty"`
+}
+
+// TextFormattingResponseBody is used to define fields on response body types.
+type TextFormattingResponseBody struct {
+	// Heading lines, in increasing line order. Lines not listed are normal text.
+	LineStyles []*LineStyleResponseBody `form:"lineStyles,omitempty" json:"lineStyles,omitempty" xml:"lineStyles,omitempty"`
+	// Bold, italic and underline ranges, sorted by start and not overlapping.
+	TextStyles []*TextStyleResponseBody `form:"textStyles,omitempty" json:"textStyles,omitempty" xml:"textStyles,omitempty"`
+}
+
+// LineStyleResponseBody is used to define fields on response body types.
+type LineStyleResponseBody struct {
+	// Zero-based line index.
+	Line int `form:"line" json:"line" xml:"line"`
+	// The line's heading level.
+	Style string `form:"style" json:"style" xml:"style"`
+}
+
+// TextStyleResponseBody is used to define fields on response body types.
+type TextStyleResponseBody struct {
+	// Start offset, inclusive.
+	Start int `form:"start" json:"start" xml:"start"`
+	// End offset, exclusive; greater than start.
+	End       int   `form:"end" json:"end" xml:"end"`
+	Bold      *bool `form:"bold,omitempty" json:"bold,omitempty" xml:"bold,omitempty"`
+	Italic    *bool `form:"italic,omitempty" json:"italic,omitempty" xml:"italic,omitempty"`
+	Underline *bool `form:"underline,omitempty" json:"underline,omitempty" xml:"underline,omitempty"`
 }
 
 // ListContentResponseBody is used to define fields on response body types.
@@ -465,6 +496,40 @@ type SectionRequestBodyRequestBody struct {
 type TextContentRequestBodyRequestBody struct {
 	// The text content.
 	Text *string `form:"text,omitempty" json:"text,omitempty" xml:"text,omitempty"`
+	// Extension (not in the Google Keep API): rich text formatting of a note
+	// body's text. text stays the plain text; clients that ignore formatting see
+	// unformatted text.
+	Formatting *TextFormattingRequestBodyRequestBody `form:"formatting,omitempty" json:"formatting,omitempty" xml:"formatting,omitempty"`
+}
+
+// TextFormattingRequestBodyRequestBody is used to define fields on request
+// body types.
+type TextFormattingRequestBodyRequestBody struct {
+	// Heading lines, in increasing line order. Lines not listed are normal text.
+	LineStyles []*LineStyleRequestBodyRequestBody `form:"lineStyles,omitempty" json:"lineStyles,omitempty" xml:"lineStyles,omitempty"`
+	// Bold, italic and underline ranges, sorted by start and not overlapping.
+	TextStyles []*TextStyleRequestBodyRequestBody `form:"textStyles,omitempty" json:"textStyles,omitempty" xml:"textStyles,omitempty"`
+}
+
+// LineStyleRequestBodyRequestBody is used to define fields on request body
+// types.
+type LineStyleRequestBodyRequestBody struct {
+	// Zero-based line index.
+	Line *int `form:"line,omitempty" json:"line,omitempty" xml:"line,omitempty"`
+	// The line's heading level.
+	Style *string `form:"style,omitempty" json:"style,omitempty" xml:"style,omitempty"`
+}
+
+// TextStyleRequestBodyRequestBody is used to define fields on request body
+// types.
+type TextStyleRequestBodyRequestBody struct {
+	// Start offset, inclusive.
+	Start *int `form:"start,omitempty" json:"start,omitempty" xml:"start,omitempty"`
+	// End offset, exclusive; greater than start.
+	End       *int  `form:"end,omitempty" json:"end,omitempty" xml:"end,omitempty"`
+	Bold      *bool `form:"bold,omitempty" json:"bold,omitempty" xml:"bold,omitempty"`
+	Italic    *bool `form:"italic,omitempty" json:"italic,omitempty" xml:"italic,omitempty"`
+	Underline *bool `form:"underline,omitempty" json:"underline,omitempty" xml:"underline,omitempty"`
 }
 
 // ListContentRequestBodyRequestBody is used to define fields on request body
@@ -1146,6 +1211,11 @@ func NewRestorePayload(id string) *notes.RestorePayload {
 
 // ValidateCreateRequestBody runs the validations defined on CreateRequestBody
 func ValidateCreateRequestBody(body *CreateRequestBody) (err error) {
+	if body.Body != nil {
+		if err2 := ValidateSectionRequestBodyRequestBody(body.Body); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
 	for _, e := range body.Permissions {
 		if e != nil {
 			if err2 := ValidatePermissionRequestBodyRequestBody(e); err2 != nil {
@@ -1168,9 +1238,136 @@ func ValidateUpdateRequestBody(body *UpdateRequestBody) (err error) {
 			err = goa.MergeErrors(err, goa.InvalidLengthError("body.title", *body.Title, utf8.RuneCountInString(*body.Title), 1000, false))
 		}
 	}
+	if body.Body != nil {
+		if err2 := ValidateSectionRequestBodyRequestBody(body.Body); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
 	if body.Color != nil {
 		if !(*body.Color == "DEFAULT" || *body.Color == "RED" || *body.Color == "ORANGE" || *body.Color == "YELLOW" || *body.Color == "GREEN" || *body.Color == "TEAL" || *body.Color == "BLUE" || *body.Color == "CERULEAN" || *body.Color == "PURPLE" || *body.Color == "PINK" || *body.Color == "BROWN" || *body.Color == "GRAY" || *body.Color == "THEME_SHORE" || *body.Color == "THEME_BLOOM" || *body.Color == "THEME_PLUM" || *body.Color == "THEME_NIGHT" || *body.Color == "THEME_BAMBOO" || *body.Color == "THEME_CANDY" || *body.Color == "THEME_SUNSET" || *body.Color == "THEME_OCEAN") {
 			err = goa.MergeErrors(err, goa.InvalidEnumValueError("body.color", *body.Color, []any{"DEFAULT", "RED", "ORANGE", "YELLOW", "GREEN", "TEAL", "BLUE", "CERULEAN", "PURPLE", "PINK", "BROWN", "GRAY", "THEME_SHORE", "THEME_BLOOM", "THEME_PLUM", "THEME_NIGHT", "THEME_BAMBOO", "THEME_CANDY", "THEME_SUNSET", "THEME_OCEAN"}))
+		}
+	}
+	return
+}
+
+// ValidateSectionRequestBodyRequestBody runs the validations defined on
+// SectionRequestBodyRequestBody
+func ValidateSectionRequestBodyRequestBody(body *SectionRequestBodyRequestBody) (err error) {
+	if body.Text != nil {
+		if err2 := ValidateTextContentRequestBodyRequestBody(body.Text); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
+	if body.List != nil {
+		if err2 := ValidateListContentRequestBodyRequestBody(body.List); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
+	return
+}
+
+// ValidateTextContentRequestBodyRequestBody runs the validations defined on
+// TextContentRequestBodyRequestBody
+func ValidateTextContentRequestBodyRequestBody(body *TextContentRequestBodyRequestBody) (err error) {
+	if body.Formatting != nil {
+		if err2 := ValidateTextFormattingRequestBodyRequestBody(body.Formatting); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
+	return
+}
+
+// ValidateTextFormattingRequestBodyRequestBody runs the validations defined on
+// TextFormattingRequestBodyRequestBody
+func ValidateTextFormattingRequestBodyRequestBody(body *TextFormattingRequestBodyRequestBody) (err error) {
+	for _, e := range body.LineStyles {
+		if e != nil {
+			if err2 := ValidateLineStyleRequestBodyRequestBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
+		}
+	}
+	for _, e := range body.TextStyles {
+		if e != nil {
+			if err2 := ValidateTextStyleRequestBodyRequestBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
+		}
+	}
+	return
+}
+
+// ValidateLineStyleRequestBodyRequestBody runs the validations defined on
+// LineStyleRequestBodyRequestBody
+func ValidateLineStyleRequestBodyRequestBody(body *LineStyleRequestBodyRequestBody) (err error) {
+	if body.Line == nil {
+		err = goa.MergeErrors(err, goa.MissingFieldError("line", "body"))
+	}
+	if body.Style == nil {
+		err = goa.MergeErrors(err, goa.MissingFieldError("style", "body"))
+	}
+	if body.Line != nil {
+		if *body.Line < 0 {
+			err = goa.MergeErrors(err, goa.InvalidRangeError("body.line", *body.Line, 0, true))
+		}
+	}
+	if body.Style != nil {
+		if !(*body.Style == "HEADING_1" || *body.Style == "HEADING_2" || *body.Style == "HEADING_3") {
+			err = goa.MergeErrors(err, goa.InvalidEnumValueError("body.style", *body.Style, []any{"HEADING_1", "HEADING_2", "HEADING_3"}))
+		}
+	}
+	return
+}
+
+// ValidateTextStyleRequestBodyRequestBody runs the validations defined on
+// TextStyleRequestBodyRequestBody
+func ValidateTextStyleRequestBodyRequestBody(body *TextStyleRequestBodyRequestBody) (err error) {
+	if body.Start == nil {
+		err = goa.MergeErrors(err, goa.MissingFieldError("start", "body"))
+	}
+	if body.End == nil {
+		err = goa.MergeErrors(err, goa.MissingFieldError("end", "body"))
+	}
+	if body.Start != nil {
+		if *body.Start < 0 {
+			err = goa.MergeErrors(err, goa.InvalidRangeError("body.start", *body.Start, 0, true))
+		}
+	}
+	if body.End != nil {
+		if *body.End < 1 {
+			err = goa.MergeErrors(err, goa.InvalidRangeError("body.end", *body.End, 1, true))
+		}
+	}
+	return
+}
+
+// ValidateListContentRequestBodyRequestBody runs the validations defined on
+// ListContentRequestBodyRequestBody
+func ValidateListContentRequestBodyRequestBody(body *ListContentRequestBodyRequestBody) (err error) {
+	for _, e := range body.ListItems {
+		if e != nil {
+			if err2 := ValidateListItemRequestBodyRequestBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
+		}
+	}
+	return
+}
+
+// ValidateListItemRequestBodyRequestBody runs the validations defined on
+// ListItemRequestBodyRequestBody
+func ValidateListItemRequestBodyRequestBody(body *ListItemRequestBodyRequestBody) (err error) {
+	if body.Text != nil {
+		if err2 := ValidateTextContentRequestBodyRequestBody(body.Text); err2 != nil {
+			err = goa.MergeErrors(err, err2)
+		}
+	}
+	for _, e := range body.ChildListItems {
+		if e != nil {
+			if err2 := ValidateListItemRequestBodyRequestBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
 		}
 	}
 	return

@@ -18,6 +18,30 @@ var Role = Type("Role", String, func() {
 var TextContent = Type("TextContent", func() {
 	Description("The block of text for a single text section or list item.")
 	Attribute("text", String, "The text content.")
+	Attribute("formatting", TextFormatting, "Extension (not in the Google Keep API): rich text formatting of a note body's text. text stays the plain text; clients that ignore formatting see unformatted text.")
+})
+
+var TextFormatting = Type("TextFormatting", func() {
+	Description("Formatting of a block of text. Lines are separated by \\n. Offsets count UTF-16 code units, as JavaScript strings do.")
+	Attribute("lineStyles", ArrayOf(LineStyle), "Heading lines, in increasing line order. Lines not listed are normal text.")
+	Attribute("textStyles", ArrayOf(TextStyle), "Bold, italic and underline ranges, sorted by start and not overlapping.")
+})
+
+var LineStyle = Type("LineStyle", func() {
+	Description("The paragraph style of one line.")
+	Attribute("line", Int, "Zero-based line index.", func() { Minimum(0) })
+	Attribute("style", String, "The line's heading level.", func() { Enum("HEADING_1", "HEADING_2", "HEADING_3") })
+	Required("line", "style")
+})
+
+var TextStyle = Type("TextStyle", func() {
+	Description("Character styles over a range of the text. At least one style is true.")
+	Attribute("start", Int, "Start offset, inclusive.", func() { Minimum(0) })
+	Attribute("end", Int, "End offset, exclusive; greater than start.", func() { Minimum(1) })
+	Attribute("bold", Boolean)
+	Attribute("italic", Boolean)
+	Attribute("underline", Boolean)
+	Required("start", "end")
 })
 
 var ListItem = Type("ListItem", func() {

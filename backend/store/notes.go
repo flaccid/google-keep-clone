@@ -12,6 +12,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/flaccid/google-keep-clone/backend/formatting"
 	notes "github.com/flaccid/google-keep-clone/backend/gen/notes"
 )
 
@@ -26,6 +27,7 @@ type noteRow struct {
 	Title          string
 	BodyType       *string
 	BodyText       string
+	BodyFormatting []byte
 	Color          string
 	Pinned         bool
 	Archived       bool
@@ -65,7 +67,16 @@ func NewNoteStore(pool *pgxpool.Pool, attachmentStore AttachmentStore) *NoteStor
 }
 
 func (s *NoteStore) Create(ctx context.Context, owner string, title string, bodyType *string, bodyText string, color string, pinned bool, archived bool, labels []string, listItems []*notes.ListItem) (*notes.Note, error) {
+	return s.CreateFormatted(ctx, owner, title, bodyType, bodyText, nil, color, pinned, archived, labels, listItems)
+}
+
+// CreateFormatted is Create with rich text formatting of a text body.
+func (s *NoteStore) CreateFormatted(ctx context.Context, owner string, title string, bodyType *string, bodyText string, bodyFormatting *notes.TextFormatting, color string, pinned bool, archived bool, labels []string, listItems []*notes.ListItem) (*notes.Note, error) {
 	if err := validateConstraints(bodyType, bodyText, listItems); err != nil {
+		return nil, err
+	}
+	stored, err := storedFormatting(bodyType, bodyText, bodyFormatting)
+	if err != nil {
 		return nil, err
 	}
 
@@ -81,9 +92,9 @@ func (s *NoteStore) Create(ctx context.Context, owner string, title string, body
 	ownerAvatarURL := AvatarURLFromContext(ctx)
 
 	_, err = tx.Exec(ctx, `
-		INSERT INTO notes (id, owner, title, body_type, body_text, color, pinned, archived, owner_email, owner_avatar_url, created_at, updated_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
-	`, id, owner, title, bodyType, bodyText, color, pinned, archived, ownerEmail, ownerAvatarURL, now, now)
+		INSERT INTO notes (id, owner, title, body_type, body_text, body_formatting, color, pinned, archived, owner_email, owner_avatar_url, created_at, updated_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+	`, id, owner, title, bodyType, bodyText, stored, color, pinned, archived, ownerEmail, ownerAvatarURL, now, now)
 	if err != nil {
 		return nil, fmt.Errorf("insert note: %w", err)
 	}
@@ -218,7 +229,7 @@ func (s *NoteStore) List(ctx context.Context, owner string, pageSize *int, pageT
 	whereClause := strings.Join(conditions, " AND ")
 
 	query := fmt.Sprintf(`
-		SELECT id, title, body_type, body_text, color, pinned, archived, trashed, trash_time, owner_email, owner_avatar_url, created_at, updated_at
+		SELECT id, title, body_type, body_text, body_formatting, color, pinned, archived, trashed, trash_time, owner_email, owner_avatar_url, created_at, updated_at
 		FROM notes WHERE %s
 		ORDER BY pinned DESC, updated_at DESC
 		LIMIT $%d
@@ -235,7 +246,7 @@ func (s *NoteStore) List(ctx context.Context, owner string, pageSize *int, pageT
 	var noteRows []noteRow
 	for rows.Next() {
 		var nr noteRow
-		if err := rows.Scan(&nr.ID, &nr.Title, &nr.BodyType, &nr.BodyText, &nr.Color, &nr.Pinned, &nr.Archived, &nr.Trashed, &nr.TrashTime, &nr.OwnerEmail, &nr.OwnerAvatarURL, &nr.CreatedAt, &nr.UpdatedAt); err != nil {
+		if err := rows.Scan(&nr.ID, &nr.Title, &nr.BodyType, &nr.BodyText, &nr.BodyFormatting, &nr.Color, &nr.Pinned, &nr.Archived, &nr.Trashed, &nr.TrashTime, &nr.OwnerEmail, &nr.OwnerAvatarURL, &nr.CreatedAt, &nr.UpdatedAt); err != nil {
 			return nil, fmt.Errorf("scan note: %w", err)
 		}
 		noteRows = append(noteRows, nr)
@@ -264,12 +275,25 @@ func (s *NoteStore) List(ctx context.Context, owner string, pageSize *int, pageT
 }
 
 func (s *NoteStore) Update(ctx context.Context, owner string, id uuid.UUID, title *string, bodyType *string, bodyText *string, color *string, pinned *bool, archived *bool, labels []string, listItems []*notes.ListItem) (*notes.Note, error) {
+	return s.UpdateFormatted(ctx, owner, id, title, bodyType, bodyText, nil, color, pinned, archived, labels, listItems)
+}
+
+// UpdateFormatted is Update with rich text formatting of a text body. When a
+// text body is written without formatting, existing formatting is kept only if
+// the text is unchanged; a client that does not know formatting can still
+// edit the title without removing it.
+func (s *NoteStore) UpdateFormatted(ctx context.Context, owner string, id uuid.UUID, title *string, bodyType *string, bodyText *string, bodyFormatting *notes.TextFormatting, color *string, pinned *bool, archived *bool, labels []string, listItems []*notes.ListItem) (*notes.Note, error) {
+	var stored []byte
 	if bodyType != nil || bodyText != nil || listItems != nil {
 		bodyTextVal := ""
 		if bodyText != nil {
 			bodyTextVal = *bodyText
 		}
 		if err := validateConstraints(bodyType, bodyTextVal, listItems); err != nil {
+			return nil, err
+		}
+		var err error
+		if stored, err = storedFormatting(bodyType, bodyTextVal, bodyFormatting); err != nil {
 			return nil, err
 		}
 	}
@@ -300,7 +324,10 @@ func (s *NoteStore) Update(ctx context.Context, owner string, id uuid.UUID, titl
 	}
 
 	if bodyType != nil && bodyText != nil {
-		_, err = tx.Exec(ctx, `UPDATE notes SET body_type = $1, body_text = $2, updated_at = $3 WHERE id = $4`, *bodyType, *bodyText, now, id)
+		_, err = tx.Exec(ctx, `UPDATE notes SET body_type = $1, body_text = $2, updated_at = $3,
+			body_formatting = CASE WHEN $1 <> 'text' THEN NULL WHEN $5::jsonb IS NOT NULL THEN $5::jsonb
+				WHEN body_type = 'text' AND body_text = $2 THEN body_formatting END
+			WHERE id = $4`, *bodyType, *bodyText, now, id, stored)
 		if err != nil {
 			return nil, fmt.Errorf("update body: %w", err)
 		}
@@ -452,18 +479,18 @@ func (s *NoteStore) queryNote(ctx context.Context, owner string, id uuid.UUID) (
 	var args []any
 	if email != "" {
 		query = `
-			SELECT id, title, body_type, body_text, color, pinned, archived, trashed, trash_time, owner_email, owner_avatar_url, created_at, updated_at
+			SELECT id, title, body_type, body_text, body_formatting, color, pinned, archived, trashed, trash_time, owner_email, owner_avatar_url, created_at, updated_at
 			FROM notes WHERE id = $1 AND (owner = $2 OR EXISTS (SELECT 1 FROM permissions WHERE note_id = notes.id AND email = $3))
 		`
 		args = []any{id, owner, email}
 	} else {
 		query = `
-			SELECT id, title, body_type, body_text, color, pinned, archived, trashed, trash_time, owner_email, owner_avatar_url, created_at, updated_at
+			SELECT id, title, body_type, body_text, body_formatting, color, pinned, archived, trashed, trash_time, owner_email, owner_avatar_url, created_at, updated_at
 			FROM notes WHERE id = $1 AND owner = $2
 		`
 		args = []any{id, owner}
 	}
-	err := s.pool.QueryRow(ctx, query, args...).Scan(&nr.ID, &nr.Title, &nr.BodyType, &nr.BodyText, &nr.Color, &nr.Pinned, &nr.Archived, &nr.Trashed, &nr.TrashTime, &nr.OwnerEmail, &nr.OwnerAvatarURL, &nr.CreatedAt, &nr.UpdatedAt)
+	err := s.pool.QueryRow(ctx, query, args...).Scan(&nr.ID, &nr.Title, &nr.BodyType, &nr.BodyText, &nr.BodyFormatting, &nr.Color, &nr.Pinned, &nr.Archived, &nr.Trashed, &nr.TrashTime, &nr.OwnerEmail, &nr.OwnerAvatarURL, &nr.CreatedAt, &nr.UpdatedAt)
 	if err != nil {
 		if err == pgx.ErrNoRows {
 			return nr, fmt.Errorf("note not found")
@@ -511,9 +538,14 @@ func (s *NoteStore) assembleNote(ctx context.Context, row noteRow) (*notes.Note,
 			},
 		}
 	default:
+		bodyFormatting, err := formatting.Unmarshal(row.BodyFormatting)
+		if err != nil {
+			return nil, fmt.Errorf("decode body formatting: %w", err)
+		}
 		n.Body = &notes.Section{
 			Text: &notes.TextContent{
-				Text: &row.BodyText,
+				Text:       &row.BodyText,
+				Formatting: bodyFormatting,
 			},
 		}
 	}
@@ -839,4 +871,16 @@ func parseNoteName(name string) (uuid.UUID, error) {
 
 func ptr[T any](v T) *T {
 	return &v
+}
+
+// storedFormatting validates formatting of a text body and encodes it for the
+// body_formatting column; other bodies carry none.
+func storedFormatting(bodyType *string, bodyText string, f *notes.TextFormatting) ([]byte, error) {
+	if f == nil || bodyType == nil || *bodyType != "text" {
+		return nil, nil
+	}
+	if err := formatting.Validate(bodyText, f); err != nil {
+		return nil, fmt.Errorf("body formatting: %w", err)
+	}
+	return formatting.Marshal(f)
 }

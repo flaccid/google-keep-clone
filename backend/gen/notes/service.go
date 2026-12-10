@@ -99,6 +99,14 @@ type Group struct {
 	Email *string
 }
 
+// The paragraph style of one line.
+type LineStyle struct {
+	// Zero-based line index.
+	Line int
+	// The line's heading level.
+	Style string
+}
+
 // The list of items for a single list note.
 type ListContent struct {
 	// The items in the list.
@@ -227,6 +235,30 @@ type Section struct {
 type TextContent struct {
 	// The text content.
 	Text *string
+	// Extension (not in the Google Keep API): rich text formatting of a note
+	// body's text. text stays the plain text; clients that ignore formatting see
+	// unformatted text.
+	Formatting *TextFormatting
+}
+
+// Formatting of a block of text. Lines are separated by \n. Offsets count
+// UTF-16 code units, as JavaScript strings do.
+type TextFormatting struct {
+	// Heading lines, in increasing line order. Lines not listed are normal text.
+	LineStyles []*LineStyle
+	// Bold, italic and underline ranges, sorted by start and not overlapping.
+	TextStyles []*TextStyle
+}
+
+// Character styles over a range of the text. At least one style is true.
+type TextStyle struct {
+	// Start offset, inclusive.
+	Start int
+	// End offset, exclusive; greater than start.
+	End       int
+	Bold      *bool
+	Italic    *bool
+	Underline *bool
 }
 
 // TrashPayload is the payload type of the notes service trash method.
