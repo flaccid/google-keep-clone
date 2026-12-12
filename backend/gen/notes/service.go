@@ -246,7 +246,8 @@ type TextContent struct {
 type TextFormatting struct {
 	// Heading lines, in increasing line order. Lines not listed are normal text.
 	LineStyles []*LineStyle
-	// Bold, italic and underline ranges, sorted by start and not overlapping.
+	// Bold, italic, underline and strikethrough ranges, sorted by start and not
+	// overlapping.
 	TextStyles []*TextStyle
 }
 
@@ -255,10 +256,11 @@ type TextStyle struct {
 	// Start offset, inclusive.
 	Start int
 	// End offset, exclusive; greater than start.
-	End       int
-	Bold      *bool
-	Italic    *bool
-	Underline *bool
+	End           int
+	Bold          *bool
+	Italic        *bool
+	Underline     *bool
+	Strikethrough *bool
 }
 
 // TrashPayload is the payload type of the notes service trash method.

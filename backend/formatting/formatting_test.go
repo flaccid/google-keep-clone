@@ -40,13 +40,13 @@ func TestMarshalRoundTrip(t *testing.T) {
 	if data, _ := Marshal(&notes.TextFormatting{}); data != nil {
 		t.Fatal("empty formatting is stored as none")
 	}
-	in := &notes.TextFormatting{LineStyles: []*notes.LineStyle{{Line: 0, Style: "HEADING_2"}}, TextStyles: []*notes.TextStyle{{Start: 1, End: 3, Underline: yes()}}}
+	in := &notes.TextFormatting{LineStyles: []*notes.LineStyle{{Line: 0, Style: "HEADING_2"}}, TextStyles: []*notes.TextStyle{{Start: 1, End: 3, Underline: yes()}, {Start: 3, End: 4, Strikethrough: yes()}}}
 	data, err := Marshal(in)
 	if err != nil {
 		t.Fatal(err)
 	}
 	out, err := Unmarshal(data)
-	if err != nil || out.LineStyles[0].Style != "HEADING_2" || out.TextStyles[0].End != 3 || out.TextStyles[0].Bold != nil || !*out.TextStyles[0].Underline {
+	if err != nil || out.LineStyles[0].Style != "HEADING_2" || out.TextStyles[0].End != 3 || out.TextStyles[0].Bold != nil || !*out.TextStyles[0].Underline || len(out.TextStyles) != 2 || !*out.TextStyles[1].Strikethrough || out.TextStyles[1].Underline != nil {
 		t.Fatalf("round trip = %+v %v", out, err)
 	}
 	if out, _ := Unmarshal(nil); out != nil {

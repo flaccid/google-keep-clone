@@ -372,7 +372,8 @@ type TextContentRequestBodyRequestBody struct {
 type TextFormattingRequestBodyRequestBody struct {
 	// Heading lines, in increasing line order. Lines not listed are normal text.
 	LineStyles []*LineStyleRequestBodyRequestBody `form:"lineStyles,omitempty" json:"lineStyles,omitempty" xml:"lineStyles,omitempty"`
-	// Bold, italic and underline ranges, sorted by start and not overlapping.
+	// Bold, italic, underline and strikethrough ranges, sorted by start and not
+	// overlapping.
 	TextStyles []*TextStyleRequestBodyRequestBody `form:"textStyles,omitempty" json:"textStyles,omitempty" xml:"textStyles,omitempty"`
 }
 
@@ -391,10 +392,11 @@ type TextStyleRequestBodyRequestBody struct {
 	// Start offset, inclusive.
 	Start int `form:"start" json:"start" xml:"start"`
 	// End offset, exclusive; greater than start.
-	End       int   `form:"end" json:"end" xml:"end"`
-	Bold      *bool `form:"bold,omitempty" json:"bold,omitempty" xml:"bold,omitempty"`
-	Italic    *bool `form:"italic,omitempty" json:"italic,omitempty" xml:"italic,omitempty"`
-	Underline *bool `form:"underline,omitempty" json:"underline,omitempty" xml:"underline,omitempty"`
+	End           int   `form:"end" json:"end" xml:"end"`
+	Bold          *bool `form:"bold,omitempty" json:"bold,omitempty" xml:"bold,omitempty"`
+	Italic        *bool `form:"italic,omitempty" json:"italic,omitempty" xml:"italic,omitempty"`
+	Underline     *bool `form:"underline,omitempty" json:"underline,omitempty" xml:"underline,omitempty"`
+	Strikethrough *bool `form:"strikethrough,omitempty" json:"strikethrough,omitempty" xml:"strikethrough,omitempty"`
 }
 
 // ListContentRequestBodyRequestBody is used to define fields on request body
@@ -481,7 +483,8 @@ type TextContentResponseBody struct {
 type TextFormattingResponseBody struct {
 	// Heading lines, in increasing line order. Lines not listed are normal text.
 	LineStyles []*LineStyleResponseBody `form:"lineStyles,omitempty" json:"lineStyles,omitempty" xml:"lineStyles,omitempty"`
-	// Bold, italic and underline ranges, sorted by start and not overlapping.
+	// Bold, italic, underline and strikethrough ranges, sorted by start and not
+	// overlapping.
 	TextStyles []*TextStyleResponseBody `form:"textStyles,omitempty" json:"textStyles,omitempty" xml:"textStyles,omitempty"`
 }
 
@@ -498,10 +501,11 @@ type TextStyleResponseBody struct {
 	// Start offset, inclusive.
 	Start *int `form:"start,omitempty" json:"start,omitempty" xml:"start,omitempty"`
 	// End offset, exclusive; greater than start.
-	End       *int  `form:"end,omitempty" json:"end,omitempty" xml:"end,omitempty"`
-	Bold      *bool `form:"bold,omitempty" json:"bold,omitempty" xml:"bold,omitempty"`
-	Italic    *bool `form:"italic,omitempty" json:"italic,omitempty" xml:"italic,omitempty"`
-	Underline *bool `form:"underline,omitempty" json:"underline,omitempty" xml:"underline,omitempty"`
+	End           *int  `form:"end,omitempty" json:"end,omitempty" xml:"end,omitempty"`
+	Bold          *bool `form:"bold,omitempty" json:"bold,omitempty" xml:"bold,omitempty"`
+	Italic        *bool `form:"italic,omitempty" json:"italic,omitempty" xml:"italic,omitempty"`
+	Underline     *bool `form:"underline,omitempty" json:"underline,omitempty" xml:"underline,omitempty"`
+	Strikethrough *bool `form:"strikethrough,omitempty" json:"strikethrough,omitempty" xml:"strikethrough,omitempty"`
 }
 
 // ListContentResponseBody is used to define fields on response body types.

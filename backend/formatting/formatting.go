@@ -1,6 +1,6 @@
 // Package formatting validates and stores rich text formatting of a note
 // body's text (an extension to the Google Keep API). Line styles name
-// heading lines; text styles mark bold, italic and underline ranges in
+// heading lines; text styles mark bold, italic, underline and strikethrough ranges in
 // UTF-16 code units, as JavaScript strings count them.
 package formatting
 
@@ -41,7 +41,7 @@ func Validate(text string, f *notes.TextFormatting) error {
 	}
 	length, end := Length(text), 0
 	for _, t := range f.TextStyles {
-		if t == nil || t.Start < end || t.End <= t.Start || t.End > length || !(on(t.Bold) || on(t.Italic) || on(t.Underline)) {
+		if t == nil || t.Start < end || t.End <= t.Start || t.End > length || !(on(t.Bold) || on(t.Italic) || on(t.Underline) || on(t.Strikethrough)) {
 			return errors.New("invalid text style")
 		}
 		end = t.End
@@ -65,11 +65,12 @@ type stored struct {
 }
 
 type textStyle struct {
-	Start     int  `json:"start"`
-	End       int  `json:"end"`
-	Bold      bool `json:"bold,omitempty"`
-	Italic    bool `json:"italic,omitempty"`
-	Underline bool `json:"underline,omitempty"`
+	Start         int  `json:"start"`
+	End           int  `json:"end"`
+	Bold          bool `json:"bold,omitempty"`
+	Italic        bool `json:"italic,omitempty"`
+	Underline     bool `json:"underline,omitempty"`
+	Strikethrough bool `json:"strikethrough,omitempty"`
 }
 
 // Marshal encodes formatting for a JSON database column; nil for none.
@@ -80,7 +81,7 @@ func Marshal(f *notes.TextFormatting) ([]byte, error) {
 	}
 	s := stored{LineStyles: f.LineStyles}
 	for _, t := range f.TextStyles {
-		s.TextStyles = append(s.TextStyles, &textStyle{Start: t.Start, End: t.End, Bold: on(t.Bold), Italic: on(t.Italic), Underline: on(t.Underline)})
+		s.TextStyles = append(s.TextStyles, &textStyle{Start: t.Start, End: t.End, Bold: on(t.Bold), Italic: on(t.Italic), Underline: on(t.Underline), Strikethrough: on(t.Strikethrough)})
 	}
 	return json.Marshal(s)
 }
@@ -96,7 +97,7 @@ func Unmarshal(data []byte) (*notes.TextFormatting, error) {
 	}
 	f := &notes.TextFormatting{LineStyles: s.LineStyles}
 	for _, t := range s.TextStyles {
-		f.TextStyles = append(f.TextStyles, &notes.TextStyle{Start: t.Start, End: t.End, Bold: flag(t.Bold), Italic: flag(t.Italic), Underline: flag(t.Underline)})
+		f.TextStyles = append(f.TextStyles, &notes.TextStyle{Start: t.Start, End: t.End, Bold: flag(t.Bold), Italic: flag(t.Italic), Underline: flag(t.Underline), Strikethrough: flag(t.Strikethrough)})
 	}
 	return Normalize(f), nil
 }

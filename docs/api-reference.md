@@ -63,7 +63,7 @@ its plain `text`; clients that ignore it see unformatted text.
 
 - `lineStyles`: heading lines (`HEADING_1`, `HEADING_2` or `HEADING_3`), zero-based
   line index, increasing; unlisted lines are normal text.
-- `textStyles`: bold, italic and underline ranges in UTF-16 code units
+- `textStyles`: bold, italic, underline and strikethrough ranges in UTF-16 code units
   (`start` inclusive, `end` exclusive), sorted and not overlapping; each sets at
   least one style.
 - Writing a text body with `"formatting": {}` removes formatting. Writing it

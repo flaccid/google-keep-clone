@@ -484,11 +484,12 @@ func unmarshalTextStyleRequestBodyRequestBodyToNotesTextStyle(v *TextStyleReques
 		return nil
 	}
 	res := &notes.TextStyle{
-		Start:     *v.Start,
-		End:       *v.End,
-		Bold:      v.Bold,
-		Italic:    v.Italic,
-		Underline: v.Underline,
+		Start:         *v.Start,
+		End:           *v.End,
+		Bold:          v.Bold,
+		Italic:        v.Italic,
+		Underline:     v.Underline,
+		Strikethrough: v.Strikethrough,
 	}
 
 	return res
@@ -713,11 +714,12 @@ func marshalNotesTextStyleToTextStyleResponseBody(v *notes.TextStyle) *TextStyle
 		return nil
 	}
 	res := &TextStyleResponseBody{
-		Start:     v.Start,
-		End:       v.End,
-		Bold:      v.Bold,
-		Italic:    v.Italic,
-		Underline: v.Underline,
+		Start:         v.Start,
+		End:           v.End,
+		Bold:          v.Bold,
+		Italic:        v.Italic,
+		Underline:     v.Underline,
+		Strikethrough: v.Strikethrough,
 	}
 
 	return res

@@ -24,7 +24,7 @@ var TextContent = Type("TextContent", func() {
 var TextFormatting = Type("TextFormatting", func() {
 	Description("Formatting of a block of text. Lines are separated by \\n. Offsets count UTF-16 code units, as JavaScript strings do.")
 	Attribute("lineStyles", ArrayOf(LineStyle), "Heading lines, in increasing line order. Lines not listed are normal text.")
-	Attribute("textStyles", ArrayOf(TextStyle), "Bold, italic and underline ranges, sorted by start and not overlapping.")
+	Attribute("textStyles", ArrayOf(TextStyle), "Bold, italic, underline and strikethrough ranges, sorted by start and not overlapping.")
 })
 
 var LineStyle = Type("LineStyle", func() {
@@ -41,6 +41,7 @@ var TextStyle = Type("TextStyle", func() {
 	Attribute("bold", Boolean)
 	Attribute("italic", Boolean)
 	Attribute("underline", Boolean)
+	Attribute("strikethrough", Boolean)
 	Required("start", "end")
 })
 
