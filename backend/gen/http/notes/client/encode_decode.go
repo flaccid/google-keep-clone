@@ -821,6 +821,16 @@ func marshalNotesTextFormattingToTextFormattingRequestBodyRequestBody(v *notes.T
 			res.TextStyles[i] = marshalNotesTextStyleToTextStyleRequestBodyRequestBody(val)
 		}
 	}
+	if v.Embeds != nil {
+		res.Embeds = make([]*EmbedRequestBodyRequestBody, len(v.Embeds))
+		for i, val := range v.Embeds {
+			if val == nil {
+				res.Embeds[i] = nil
+				continue
+			}
+			res.Embeds[i] = marshalNotesEmbedToEmbedRequestBodyRequestBody(val)
+		}
+	}
 
 	return res
 }
@@ -852,6 +862,20 @@ func marshalNotesTextStyleToTextStyleRequestBodyRequestBody(v *notes.TextStyle) 
 		Italic:        v.Italic,
 		Underline:     v.Underline,
 		Strikethrough: v.Strikethrough,
+	}
+
+	return res
+}
+
+// marshalNotesEmbedToEmbedRequestBodyRequestBody builds a value of type
+// *EmbedRequestBodyRequestBody from a value of type *notes.Embed.
+func marshalNotesEmbedToEmbedRequestBodyRequestBody(v *notes.Embed) *EmbedRequestBodyRequestBody {
+	if v == nil {
+		return nil
+	}
+	res := &EmbedRequestBodyRequestBody{
+		Offset:     v.Offset,
+		Attachment: v.Attachment,
 	}
 
 	return res
@@ -1053,6 +1077,16 @@ func marshalTextFormattingRequestBodyRequestBodyToNotesTextFormatting(v *TextFor
 			res.TextStyles[i] = marshalTextStyleRequestBodyRequestBodyToNotesTextStyle(val)
 		}
 	}
+	if v.Embeds != nil {
+		res.Embeds = make([]*notes.Embed, len(v.Embeds))
+		for i, val := range v.Embeds {
+			if val == nil {
+				res.Embeds[i] = nil
+				continue
+			}
+			res.Embeds[i] = marshalEmbedRequestBodyRequestBodyToNotesEmbed(val)
+		}
+	}
 
 	return res
 }
@@ -1084,6 +1118,20 @@ func marshalTextStyleRequestBodyRequestBodyToNotesTextStyle(v *TextStyleRequestB
 		Italic:        v.Italic,
 		Underline:     v.Underline,
 		Strikethrough: v.Strikethrough,
+	}
+
+	return res
+}
+
+// marshalEmbedRequestBodyRequestBodyToNotesEmbed builds a value of type
+// *notes.Embed from a value of type *EmbedRequestBodyRequestBody.
+func marshalEmbedRequestBodyRequestBodyToNotesEmbed(v *EmbedRequestBodyRequestBody) *notes.Embed {
+	if v == nil {
+		return nil
+	}
+	res := &notes.Embed{
+		Offset:     v.Offset,
+		Attachment: v.Attachment,
 	}
 
 	return res
@@ -1283,6 +1331,16 @@ func unmarshalTextFormattingResponseBodyToNotesTextFormatting(v *TextFormattingR
 			res.TextStyles[i] = unmarshalTextStyleResponseBodyToNotesTextStyle(val)
 		}
 	}
+	if v.Embeds != nil {
+		res.Embeds = make([]*notes.Embed, len(v.Embeds))
+		for i, val := range v.Embeds {
+			if val == nil {
+				res.Embeds[i] = nil
+				continue
+			}
+			res.Embeds[i] = unmarshalEmbedResponseBodyToNotesEmbed(val)
+		}
+	}
 
 	return res
 }
@@ -1314,6 +1372,20 @@ func unmarshalTextStyleResponseBodyToNotesTextStyle(v *TextStyleResponseBody) *n
 		Italic:        v.Italic,
 		Underline:     v.Underline,
 		Strikethrough: v.Strikethrough,
+	}
+
+	return res
+}
+
+// unmarshalEmbedResponseBodyToNotesEmbed builds a value of type *notes.Embed
+// from a value of type *EmbedResponseBody.
+func unmarshalEmbedResponseBodyToNotesEmbed(v *EmbedResponseBody) *notes.Embed {
+	if v == nil {
+		return nil
+	}
+	res := &notes.Embed{
+		Offset:     *v.Offset,
+		Attachment: *v.Attachment,
 	}
 
 	return res

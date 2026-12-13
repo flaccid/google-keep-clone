@@ -79,6 +79,9 @@ func (s *NoteStore) CreateFormatted(ctx context.Context, owner string, title str
 	if err != nil {
 		return nil, err
 	}
+	if len(formatting.Attachments(bodyFormatting)) > 0 && stored != nil {
+		return nil, fmt.Errorf("body formatting: embedded attachment is not on the note")
+	}
 
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
@@ -320,6 +323,12 @@ func (s *NoteStore) UpdateFormatted(ctx context.Context, owner string, id uuid.U
 		_, err = tx.Exec(ctx, `UPDATE notes SET title = $1, updated_at = $2 WHERE id = $3`, *title, now, id)
 		if err != nil {
 			return nil, fmt.Errorf("update title: %w", err)
+		}
+	}
+
+	if stored != nil {
+		if err := checkEmbeddedAttachments(ctx, tx, id, bodyFormatting); err != nil {
+			return nil, err
 		}
 	}
 
@@ -871,6 +880,30 @@ func parseNoteName(name string) (uuid.UUID, error) {
 
 func ptr[T any](v T) *T {
 	return &v
+}
+
+// checkEmbeddedAttachments reports an error unless every attachment f embeds
+// belongs to the note.
+func checkEmbeddedAttachments(ctx context.Context, db noteWriteDB, noteID uuid.UUID, f *notes.TextFormatting) error {
+	ids := formatting.Attachments(f)
+	if len(ids) == 0 {
+		return nil
+	}
+	parsed := make([]uuid.UUID, len(ids))
+	for i, id := range ids {
+		var err error
+		if parsed[i], err = uuid.Parse(id); err != nil {
+			return fmt.Errorf("body formatting: embedded attachment is not on the note")
+		}
+	}
+	var found int
+	if err := db.QueryRow(ctx, `SELECT count(*) FROM attachments WHERE note_id = $1 AND id = ANY($2)`, noteID, parsed).Scan(&found); err != nil {
+		return fmt.Errorf("check embedded attachments: %w", err)
+	}
+	if found != len(ids) {
+		return fmt.Errorf("body formatting: embedded attachment is not on the note")
+	}
+	return nil
 }
 
 // storedFormatting validates formatting of a text body and encodes it for the

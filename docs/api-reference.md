@@ -66,6 +66,12 @@ its plain `text`; clients that ignore it see unformatted text.
 - `textStyles`: bold, italic, underline and strikethrough ranges in UTF-16 code units
   (`start` inclusive, `end` exclusive), sorted and not overlapping; each sets at
   least one style.
+- `embeds`: inline images. Each `{ "offset", "attachment" }` sits on a U+FFFC
+  placeholder character at `offset` and names one of the note's attachments by
+  ID (the last segment of `notes/{note}/attachments/{id}`), at most once.
+  Increasing offsets. A placeholder without an embed is allowed. Embedded
+  attachments stay in the note's `attachments`, so clients that ignore embeds
+  still see them as ordinary attachments.
 - Writing a text body with `"formatting": {}` removes formatting. Writing it
   without `formatting` keeps the existing formatting only when the text is
   unchanged; otherwise the formatting is removed.

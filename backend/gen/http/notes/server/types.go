@@ -375,6 +375,10 @@ type TextFormattingResponseBody struct {
 	// Bold, italic, underline and strikethrough ranges, sorted by start and not
 	// overlapping.
 	TextStyles []*TextStyleResponseBody `form:"textStyles,omitempty" json:"textStyles,omitempty" xml:"textStyles,omitempty"`
+	// Inline images, in increasing offset order. Each sits on a U+FFFC placeholder
+	// character in the text and shows one of the note's attachments; clients that
+	// ignore embeds still list it as an ordinary attachment.
+	Embeds []*EmbedResponseBody `form:"embeds,omitempty" json:"embeds,omitempty" xml:"embeds,omitempty"`
 }
 
 // LineStyleResponseBody is used to define fields on response body types.
@@ -395,6 +399,16 @@ type TextStyleResponseBody struct {
 	Italic        *bool `form:"italic,omitempty" json:"italic,omitempty" xml:"italic,omitempty"`
 	Underline     *bool `form:"underline,omitempty" json:"underline,omitempty" xml:"underline,omitempty"`
 	Strikethrough *bool `form:"strikethrough,omitempty" json:"strikethrough,omitempty" xml:"strikethrough,omitempty"`
+}
+
+// EmbedResponseBody is used to define fields on response body types.
+type EmbedResponseBody struct {
+	// Offset of the U+FFFC placeholder.
+	Offset int `form:"offset" json:"offset" xml:"offset"`
+	// The attachment's ID: the last segment of its name
+	// notes/{note}/attachments/{id}. The attachment belongs to the note, and each
+	// attachment is embedded at most once.
+	Attachment string `form:"attachment" json:"attachment" xml:"attachment"`
 }
 
 // ListContentResponseBody is used to define fields on response body types.
@@ -512,6 +526,10 @@ type TextFormattingRequestBodyRequestBody struct {
 	// Bold, italic, underline and strikethrough ranges, sorted by start and not
 	// overlapping.
 	TextStyles []*TextStyleRequestBodyRequestBody `form:"textStyles,omitempty" json:"textStyles,omitempty" xml:"textStyles,omitempty"`
+	// Inline images, in increasing offset order. Each sits on a U+FFFC placeholder
+	// character in the text and shows one of the note's attachments; clients that
+	// ignore embeds still list it as an ordinary attachment.
+	Embeds []*EmbedRequestBodyRequestBody `form:"embeds,omitempty" json:"embeds,omitempty" xml:"embeds,omitempty"`
 }
 
 // LineStyleRequestBodyRequestBody is used to define fields on request body
@@ -534,6 +552,16 @@ type TextStyleRequestBodyRequestBody struct {
 	Italic        *bool `form:"italic,omitempty" json:"italic,omitempty" xml:"italic,omitempty"`
 	Underline     *bool `form:"underline,omitempty" json:"underline,omitempty" xml:"underline,omitempty"`
 	Strikethrough *bool `form:"strikethrough,omitempty" json:"strikethrough,omitempty" xml:"strikethrough,omitempty"`
+}
+
+// EmbedRequestBodyRequestBody is used to define fields on request body types.
+type EmbedRequestBodyRequestBody struct {
+	// Offset of the U+FFFC placeholder.
+	Offset *int `form:"offset,omitempty" json:"offset,omitempty" xml:"offset,omitempty"`
+	// The attachment's ID: the last segment of its name
+	// notes/{note}/attachments/{id}. The attachment belongs to the note, and each
+	// attachment is embedded at most once.
+	Attachment *string `form:"attachment,omitempty" json:"attachment,omitempty" xml:"attachment,omitempty"`
 }
 
 // ListContentRequestBodyRequestBody is used to define fields on request body
@@ -1299,6 +1327,13 @@ func ValidateTextFormattingRequestBodyRequestBody(body *TextFormattingRequestBod
 			}
 		}
 	}
+	for _, e := range body.Embeds {
+		if e != nil {
+			if err2 := ValidateEmbedRequestBodyRequestBody(e); err2 != nil {
+				err = goa.MergeErrors(err, err2)
+			}
+		}
+	}
 	return
 }
 
@@ -1341,6 +1376,28 @@ func ValidateTextStyleRequestBodyRequestBody(body *TextStyleRequestBodyRequestBo
 	if body.End != nil {
 		if *body.End < 1 {
 			err = goa.MergeErrors(err, goa.InvalidRangeError("body.end", *body.End, 1, true))
+		}
+	}
+	return
+}
+
+// ValidateEmbedRequestBodyRequestBody runs the validations defined on
+// EmbedRequestBodyRequestBody
+func ValidateEmbedRequestBodyRequestBody(body *EmbedRequestBodyRequestBody) (err error) {
+	if body.Offset == nil {
+		err = goa.MergeErrors(err, goa.MissingFieldError("offset", "body"))
+	}
+	if body.Attachment == nil {
+		err = goa.MergeErrors(err, goa.MissingFieldError("attachment", "body"))
+	}
+	if body.Offset != nil {
+		if *body.Offset < 0 {
+			err = goa.MergeErrors(err, goa.InvalidRangeError("body.offset", *body.Offset, 0, true))
+		}
+	}
+	if body.Attachment != nil {
+		if utf8.RuneCountInString(*body.Attachment) < 1 {
+			err = goa.MergeErrors(err, goa.InvalidLengthError("body.attachment", *body.Attachment, utf8.RuneCountInString(*body.Attachment), 1, true))
 		}
 	}
 	return

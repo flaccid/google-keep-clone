@@ -459,6 +459,16 @@ func unmarshalTextFormattingRequestBodyRequestBodyToNotesTextFormatting(v *TextF
 			res.TextStyles[i] = unmarshalTextStyleRequestBodyRequestBodyToNotesTextStyle(val)
 		}
 	}
+	if v.Embeds != nil {
+		res.Embeds = make([]*notes.Embed, len(v.Embeds))
+		for i, val := range v.Embeds {
+			if val == nil {
+				res.Embeds[i] = nil
+				continue
+			}
+			res.Embeds[i] = unmarshalEmbedRequestBodyRequestBodyToNotesEmbed(val)
+		}
+	}
 
 	return res
 }
@@ -490,6 +500,20 @@ func unmarshalTextStyleRequestBodyRequestBodyToNotesTextStyle(v *TextStyleReques
 		Italic:        v.Italic,
 		Underline:     v.Underline,
 		Strikethrough: v.Strikethrough,
+	}
+
+	return res
+}
+
+// unmarshalEmbedRequestBodyRequestBodyToNotesEmbed builds a value of type
+// *notes.Embed from a value of type *EmbedRequestBodyRequestBody.
+func unmarshalEmbedRequestBodyRequestBodyToNotesEmbed(v *EmbedRequestBodyRequestBody) *notes.Embed {
+	if v == nil {
+		return nil
+	}
+	res := &notes.Embed{
+		Offset:     *v.Offset,
+		Attachment: *v.Attachment,
 	}
 
 	return res
@@ -689,6 +713,16 @@ func marshalNotesTextFormattingToTextFormattingResponseBody(v *notes.TextFormatt
 			res.TextStyles[i] = marshalNotesTextStyleToTextStyleResponseBody(val)
 		}
 	}
+	if v.Embeds != nil {
+		res.Embeds = make([]*EmbedResponseBody, len(v.Embeds))
+		for i, val := range v.Embeds {
+			if val == nil {
+				res.Embeds[i] = nil
+				continue
+			}
+			res.Embeds[i] = marshalNotesEmbedToEmbedResponseBody(val)
+		}
+	}
 
 	return res
 }
@@ -720,6 +754,20 @@ func marshalNotesTextStyleToTextStyleResponseBody(v *notes.TextStyle) *TextStyle
 		Italic:        v.Italic,
 		Underline:     v.Underline,
 		Strikethrough: v.Strikethrough,
+	}
+
+	return res
+}
+
+// marshalNotesEmbedToEmbedResponseBody builds a value of type
+// *EmbedResponseBody from a value of type *notes.Embed.
+func marshalNotesEmbedToEmbedResponseBody(v *notes.Embed) *EmbedResponseBody {
+	if v == nil {
+		return nil
+	}
+	res := &EmbedResponseBody{
+		Offset:     v.Offset,
+		Attachment: v.Attachment,
 	}
 
 	return res

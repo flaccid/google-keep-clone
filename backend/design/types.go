@@ -25,6 +25,14 @@ var TextFormatting = Type("TextFormatting", func() {
 	Description("Formatting of a block of text. Lines are separated by \\n. Offsets count UTF-16 code units, as JavaScript strings do.")
 	Attribute("lineStyles", ArrayOf(LineStyle), "Heading lines, in increasing line order. Lines not listed are normal text.")
 	Attribute("textStyles", ArrayOf(TextStyle), "Bold, italic, underline and strikethrough ranges, sorted by start and not overlapping.")
+	Attribute("embeds", ArrayOf(Embed), "Inline images, in increasing offset order. Each sits on a U+FFFC placeholder character in the text and shows one of the note's attachments; clients that ignore embeds still list it as an ordinary attachment.")
+})
+
+var Embed = Type("Embed", func() {
+	Description("An attachment shown inline at a U+FFFC placeholder in the text.")
+	Attribute("offset", Int, "Offset of the U+FFFC placeholder.", func() { Minimum(0) })
+	Attribute("attachment", String, "The attachment's ID: the last segment of its name notes/{note}/attachments/{id}. The attachment belongs to the note, and each attachment is embedded at most once.", func() { MinLength(1) })
+	Required("offset", "attachment")
 })
 
 var LineStyle = Type("LineStyle", func() {

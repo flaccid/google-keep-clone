@@ -83,6 +83,16 @@ type DeletePayload struct {
 	ID string
 }
 
+// An attachment shown inline at a U+FFFC placeholder in the text.
+type Embed struct {
+	// Offset of the U+FFFC placeholder.
+	Offset int
+	// The attachment's ID: the last segment of its name
+	// notes/{note}/attachments/{id}. The attachment belongs to the note, and each
+	// attachment is embedded at most once.
+	Attachment string
+}
+
 // Describes a single Google Family. Empty type.
 type Family struct {
 }
@@ -249,6 +259,10 @@ type TextFormatting struct {
 	// Bold, italic, underline and strikethrough ranges, sorted by start and not
 	// overlapping.
 	TextStyles []*TextStyle
+	// Inline images, in increasing offset order. Each sits on a U+FFFC placeholder
+	// character in the text and shows one of the note's attachments; clients that
+	// ignore embeds still list it as an ordinary attachment.
+	Embeds []*Embed
 }
 
 // Character styles over a range of the text. At least one style is true.
