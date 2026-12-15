@@ -824,8 +824,8 @@ func validateConstraints(bodyType *string, bodyText string, listItems []*notes.L
 	if bodyType != nil && *bodyType == "text" && len(bodyText) > 20000 {
 		return fmt.Errorf("body text must be less than 20,000 characters")
 	}
-	if len(listItems) > 1000 {
-		return fmt.Errorf("list items must be fewer than 1,000")
+	if countListItems(listItems) > MaxListItems {
+		return fmt.Errorf("a note can have at most %d checklist items, including nested items", MaxListItems)
 	}
 	for _, item := range listItems {
 		if err := validateListItemText(item); err != nil {
@@ -833,6 +833,19 @@ func validateConstraints(bodyType *string, bodyText string, listItems []*notes.L
 		}
 	}
 	return nil
+}
+
+// MaxListItems bounds a note's whole checklist tree, nested items included.
+const MaxListItems = 1000
+
+func countListItems(items []*notes.ListItem) int {
+	n := len(items)
+	for _, item := range items {
+		if item != nil {
+			n += countListItems(item.ChildListItems)
+		}
+	}
+	return n
 }
 
 func validateListItemText(item *notes.ListItem) error {
