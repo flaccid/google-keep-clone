@@ -113,7 +113,7 @@ type Group struct {
 type LineStyle struct {
 	// Zero-based line index.
 	Line int
-	// The line's heading level.
+	// The line's heading level or list item kind.
 	Style string
 }
 
@@ -254,7 +254,8 @@ type TextContent struct {
 // Formatting of a block of text. Lines are separated by \n. Offsets count
 // UTF-16 code units, as JavaScript strings do.
 type TextFormatting struct {
-	// Heading lines, in increasing line order. Lines not listed are normal text.
+	// Headings and list items in increasing line order. Unlisted lines are normal
+	// text. Each consecutive run of numbered items starts at 1.
 	LineStyles []*LineStyle
 	// Bold, italic, underline and strikethrough ranges, sorted by start and not
 	// overlapping.

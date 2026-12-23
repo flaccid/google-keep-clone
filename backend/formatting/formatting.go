@@ -1,6 +1,6 @@
 // Package formatting validates and stores rich text formatting of a note
 // body's text (an extension to the Google Keep API). Line styles name
-// heading lines; text styles mark bold, italic, underline and strikethrough ranges in
+// headings and list items; text styles mark bold, italic, underline and strikethrough ranges in
 // UTF-16 code units, as JavaScript strings count them; embeds show attachments
 // inline at U+FFFC placeholder characters.
 package formatting
@@ -20,7 +20,10 @@ const Placeholder = '\uFFFC'
 // MaxTextStyles bounds the number of character style ranges in one body.
 const MaxTextStyles = 10000
 
-var styles = map[string]bool{"HEADING_1": true, "HEADING_2": true, "HEADING_3": true}
+var styles = map[string]bool{
+	"HEADING_1": true, "HEADING_2": true, "HEADING_3": true,
+	"BULLETED_LIST_ITEM": true, "NUMBERED_LIST_ITEM": true,
+}
 
 // Length returns the length of text in UTF-16 code units.
 func Length(text string) int { return len(utf16.Encode([]rune(text))) }

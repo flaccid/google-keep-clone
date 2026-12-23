@@ -23,7 +23,7 @@ var TextContent = Type("TextContent", func() {
 
 var TextFormatting = Type("TextFormatting", func() {
 	Description("Formatting of a block of text. Lines are separated by \\n. Offsets count UTF-16 code units, as JavaScript strings do.")
-	Attribute("lineStyles", ArrayOf(LineStyle), "Heading lines, in increasing line order. Lines not listed are normal text.")
+	Attribute("lineStyles", ArrayOf(LineStyle), "Headings and list items in increasing line order. Unlisted lines are normal text. Each consecutive run of numbered items starts at 1.")
 	Attribute("textStyles", ArrayOf(TextStyle), "Bold, italic, underline and strikethrough ranges, sorted by start and not overlapping.")
 	Attribute("embeds", ArrayOf(Embed), "Inline images, in increasing offset order. Each sits on a U+FFFC placeholder character in the text and shows one of the note's attachments; clients that ignore embeds still list it as an ordinary attachment.")
 })
@@ -38,7 +38,9 @@ var Embed = Type("Embed", func() {
 var LineStyle = Type("LineStyle", func() {
 	Description("The paragraph style of one line.")
 	Attribute("line", Int, "Zero-based line index.", func() { Minimum(0) })
-	Attribute("style", String, "The line's heading level.", func() { Enum("HEADING_1", "HEADING_2", "HEADING_3") })
+	Attribute("style", String, "The line's heading level or list item kind.", func() {
+		Enum("HEADING_1", "HEADING_2", "HEADING_3", "BULLETED_LIST_ITEM", "NUMBERED_LIST_ITEM")
+	})
 	Required("line", "style")
 })
 

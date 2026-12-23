@@ -1,6 +1,7 @@
 package formatting
 
 import (
+	"reflect"
 	"testing"
 
 	"github.com/flaccid/google-keep-clone/backend/gen/notes"
@@ -33,6 +34,30 @@ func TestValidate(t *testing.T) {
 		if Validate(text, f) == nil {
 			t.Errorf("%s: accepted", name)
 		}
+	}
+}
+
+func TestListItemsRoundTrip(t *testing.T) {
+	text := "Trip\n😀\nBook\nPack"
+	in := &notes.TextFormatting{
+		LineStyles: []*notes.LineStyle{
+			{Line: 0, Style: "HEADING_2"},
+			{Line: 1, Style: "BULLETED_LIST_ITEM"},
+			{Line: 2, Style: "NUMBERED_LIST_ITEM"},
+			{Line: 3, Style: "NUMBERED_LIST_ITEM"},
+		},
+		TextStyles: []*notes.TextStyle{{Start: 8, End: 12, Bold: yes()}},
+	}
+	if err := Validate(text, in); err != nil {
+		t.Fatal(err)
+	}
+	data, err := Marshal(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := Unmarshal(data)
+	if err != nil || !reflect.DeepEqual(in, out) {
+		t.Fatalf("list formatting changed: %s, %v", data, err)
 	}
 }
 

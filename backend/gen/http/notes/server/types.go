@@ -370,7 +370,8 @@ type TextContentResponseBody struct {
 
 // TextFormattingResponseBody is used to define fields on response body types.
 type TextFormattingResponseBody struct {
-	// Heading lines, in increasing line order. Lines not listed are normal text.
+	// Headings and list items in increasing line order. Unlisted lines are normal
+	// text. Each consecutive run of numbered items starts at 1.
 	LineStyles []*LineStyleResponseBody `form:"lineStyles,omitempty" json:"lineStyles,omitempty" xml:"lineStyles,omitempty"`
 	// Bold, italic, underline and strikethrough ranges, sorted by start and not
 	// overlapping.
@@ -385,7 +386,7 @@ type TextFormattingResponseBody struct {
 type LineStyleResponseBody struct {
 	// Zero-based line index.
 	Line int `form:"line" json:"line" xml:"line"`
-	// The line's heading level.
+	// The line's heading level or list item kind.
 	Style string `form:"style" json:"style" xml:"style"`
 }
 
@@ -521,7 +522,8 @@ type TextContentRequestBodyRequestBody struct {
 // TextFormattingRequestBodyRequestBody is used to define fields on request
 // body types.
 type TextFormattingRequestBodyRequestBody struct {
-	// Heading lines, in increasing line order. Lines not listed are normal text.
+	// Headings and list items in increasing line order. Unlisted lines are normal
+	// text. Each consecutive run of numbered items starts at 1.
 	LineStyles []*LineStyleRequestBodyRequestBody `form:"lineStyles,omitempty" json:"lineStyles,omitempty" xml:"lineStyles,omitempty"`
 	// Bold, italic, underline and strikethrough ranges, sorted by start and not
 	// overlapping.
@@ -537,7 +539,7 @@ type TextFormattingRequestBodyRequestBody struct {
 type LineStyleRequestBodyRequestBody struct {
 	// Zero-based line index.
 	Line *int `form:"line,omitempty" json:"line,omitempty" xml:"line,omitempty"`
-	// The line's heading level.
+	// The line's heading level or list item kind.
 	Style *string `form:"style,omitempty" json:"style,omitempty" xml:"style,omitempty"`
 }
 
@@ -1352,8 +1354,8 @@ func ValidateLineStyleRequestBodyRequestBody(body *LineStyleRequestBodyRequestBo
 		}
 	}
 	if body.Style != nil {
-		if !(*body.Style == "HEADING_1" || *body.Style == "HEADING_2" || *body.Style == "HEADING_3") {
-			err = goa.MergeErrors(err, goa.InvalidEnumValueError("body.style", *body.Style, []any{"HEADING_1", "HEADING_2", "HEADING_3"}))
+		if !(*body.Style == "HEADING_1" || *body.Style == "HEADING_2" || *body.Style == "HEADING_3" || *body.Style == "BULLETED_LIST_ITEM" || *body.Style == "NUMBERED_LIST_ITEM") {
+			err = goa.MergeErrors(err, goa.InvalidEnumValueError("body.style", *body.Style, []any{"HEADING_1", "HEADING_2", "HEADING_3", "BULLETED_LIST_ITEM", "NUMBERED_LIST_ITEM"}))
 		}
 	}
 	return
