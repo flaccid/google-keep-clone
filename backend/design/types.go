@@ -52,6 +52,7 @@ var TextStyle = Type("TextStyle", func() {
 	Attribute("italic", Boolean)
 	Attribute("underline", Boolean)
 	Attribute("strikethrough", Boolean)
+	Attribute("noLink", Boolean, "Suppress automatic URL linking for this range.")
 	Required("start", "end")
 })
 

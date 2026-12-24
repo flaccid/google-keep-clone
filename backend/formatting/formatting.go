@@ -52,7 +52,7 @@ func Validate(text string, f *notes.TextFormatting) error {
 	}
 	length, end := Length(text), 0
 	for _, t := range f.TextStyles {
-		if t == nil || t.Start < end || t.End <= t.Start || t.End > length || !(on(t.Bold) || on(t.Italic) || on(t.Underline) || on(t.Strikethrough)) {
+		if t == nil || t.Start < end || t.End <= t.Start || t.End > length || !(on(t.Bold) || on(t.Italic) || on(t.Underline) || on(t.Strikethrough) || on(t.NoLink)) {
 			return errors.New("invalid text style")
 		}
 		end = t.End
@@ -145,6 +145,7 @@ type textStyle struct {
 	Italic        bool `json:"italic,omitempty"`
 	Underline     bool `json:"underline,omitempty"`
 	Strikethrough bool `json:"strikethrough,omitempty"`
+	NoLink        bool `json:"noLink,omitempty"`
 }
 
 // Marshal encodes formatting for a JSON database column; nil for none.
@@ -158,7 +159,7 @@ func Marshal(f *notes.TextFormatting) ([]byte, error) {
 		s.Embeds = append(s.Embeds, &embed{Offset: e.Offset, Attachment: e.Attachment})
 	}
 	for _, t := range f.TextStyles {
-		s.TextStyles = append(s.TextStyles, &textStyle{Start: t.Start, End: t.End, Bold: on(t.Bold), Italic: on(t.Italic), Underline: on(t.Underline), Strikethrough: on(t.Strikethrough)})
+		s.TextStyles = append(s.TextStyles, &textStyle{Start: t.Start, End: t.End, Bold: on(t.Bold), Italic: on(t.Italic), Underline: on(t.Underline), Strikethrough: on(t.Strikethrough), NoLink: on(t.NoLink)})
 	}
 	return json.Marshal(s)
 }
@@ -177,7 +178,7 @@ func Unmarshal(data []byte) (*notes.TextFormatting, error) {
 		f.Embeds = append(f.Embeds, &notes.Embed{Offset: e.Offset, Attachment: e.Attachment})
 	}
 	for _, t := range s.TextStyles {
-		f.TextStyles = append(f.TextStyles, &notes.TextStyle{Start: t.Start, End: t.End, Bold: flag(t.Bold), Italic: flag(t.Italic), Underline: flag(t.Underline), Strikethrough: flag(t.Strikethrough)})
+		f.TextStyles = append(f.TextStyles, &notes.TextStyle{Start: t.Start, End: t.End, Bold: flag(t.Bold), Italic: flag(t.Italic), Underline: flag(t.Underline), Strikethrough: flag(t.Strikethrough), NoLink: flag(t.NoLink)})
 	}
 	return Normalize(f), nil
 }

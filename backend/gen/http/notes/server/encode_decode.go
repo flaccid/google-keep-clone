@@ -500,6 +500,7 @@ func unmarshalTextStyleRequestBodyRequestBodyToNotesTextStyle(v *TextStyleReques
 		Italic:        v.Italic,
 		Underline:     v.Underline,
 		Strikethrough: v.Strikethrough,
+		NoLink:        v.NoLink,
 	}
 
 	return res
@@ -754,6 +755,7 @@ func marshalNotesTextStyleToTextStyleResponseBody(v *notes.TextStyle) *TextStyle
 		Italic:        v.Italic,
 		Underline:     v.Underline,
 		Strikethrough: v.Strikethrough,
+		NoLink:        v.NoLink,
 	}
 
 	return res

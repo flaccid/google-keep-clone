@@ -22,7 +22,7 @@ func BuildBatchCreatePayload(permissionsBatchCreateBody string, permissionsBatch
 	{
 		err = json.Unmarshal([]byte(permissionsBatchCreateBody), &body)
 		if err != nil {
-			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"requests\": [\n         {\n            \"email\": \"Ut velit consequatur officia.\",\n            \"role\": \"ROLE_UNSPECIFIED\"\n         },\n         {\n            \"email\": \"Ut velit consequatur officia.\",\n            \"role\": \"ROLE_UNSPECIFIED\"\n         },\n         {\n            \"email\": \"Ut velit consequatur officia.\",\n            \"role\": \"ROLE_UNSPECIFIED\"\n         }\n      ]\n   }'")
+			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"requests\": [\n         {\n            \"email\": \"Aspernatur aperiam eos eius ut est aliquid.\",\n            \"role\": \"READER\"\n         },\n         {\n            \"email\": \"Aspernatur aperiam eos eius ut est aliquid.\",\n            \"role\": \"READER\"\n         },\n         {\n            \"email\": \"Aspernatur aperiam eos eius ut est aliquid.\",\n            \"role\": \"READER\"\n         },\n         {\n            \"email\": \"Aspernatur aperiam eos eius ut est aliquid.\",\n            \"role\": \"READER\"\n         }\n      ]\n   }'")
 		}
 	}
 	var noteID string
@@ -56,7 +56,7 @@ func BuildBatchDeletePayload(permissionsBatchDeleteBody string, permissionsBatch
 	{
 		err = json.Unmarshal([]byte(permissionsBatchDeleteBody), &body)
 		if err != nil {
-			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"names\": [\n         \"Ea aliquam molestiae.\",\n         \"Dolores laboriosam est.\",\n         \"Possimus ipsam corrupti eligendi.\"\n      ]\n   }'")
+			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"names\": [\n         \"Ipsa cupiditate provident voluptates.\",\n         \"Ut velit dolor.\",\n         \"Qui odit accusantium eum.\"\n      ]\n   }'")
 		}
 	}
 	var noteID string

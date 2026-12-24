@@ -276,6 +276,8 @@ type TextStyle struct {
 	Italic        *bool
 	Underline     *bool
 	Strikethrough *bool
+	// Suppress automatic URL linking for this range.
+	NoLink *bool
 }
 
 // TrashPayload is the payload type of the notes service trash method.

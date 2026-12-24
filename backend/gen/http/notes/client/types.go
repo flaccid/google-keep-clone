@@ -404,6 +404,8 @@ type TextStyleRequestBodyRequestBody struct {
 	Italic        *bool `form:"italic,omitempty" json:"italic,omitempty" xml:"italic,omitempty"`
 	Underline     *bool `form:"underline,omitempty" json:"underline,omitempty" xml:"underline,omitempty"`
 	Strikethrough *bool `form:"strikethrough,omitempty" json:"strikethrough,omitempty" xml:"strikethrough,omitempty"`
+	// Suppress automatic URL linking for this range.
+	NoLink *bool `form:"noLink,omitempty" json:"noLink,omitempty" xml:"noLink,omitempty"`
 }
 
 // EmbedRequestBodyRequestBody is used to define fields on request body types.
@@ -528,6 +530,8 @@ type TextStyleResponseBody struct {
 	Italic        *bool `form:"italic,omitempty" json:"italic,omitempty" xml:"italic,omitempty"`
 	Underline     *bool `form:"underline,omitempty" json:"underline,omitempty" xml:"underline,omitempty"`
 	Strikethrough *bool `form:"strikethrough,omitempty" json:"strikethrough,omitempty" xml:"strikethrough,omitempty"`
+	// Suppress automatic URL linking for this range.
+	NoLink *bool `form:"noLink,omitempty" json:"noLink,omitempty" xml:"noLink,omitempty"`
 }
 
 // EmbedResponseBody is used to define fields on response body types.

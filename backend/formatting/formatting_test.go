@@ -9,6 +9,22 @@ import (
 
 func yes() *bool { b := true; return &b }
 
+func TestUnlinkedURL(t *testing.T) {
+	const url = "https://example.org"
+	in := &notes.TextFormatting{TextStyles: []*notes.TextStyle{{End: len(url), NoLink: yes()}}}
+	if err := Validate(url, in); err != nil {
+		t.Fatal(err)
+	}
+	data, err := Marshal(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := Unmarshal(data)
+	if err != nil || !reflect.DeepEqual(in, out) {
+		t.Fatalf("lost noLink: %s (%v)", data, err)
+	}
+}
+
 func TestValidate(t *testing.T) {
 	text := "Title\nbody 😀 text"
 	valid := &notes.TextFormatting{
